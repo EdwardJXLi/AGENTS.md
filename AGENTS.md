@@ -36,3 +36,7 @@ These instructions are the default for all projects. Follow more specific projec
 - Lead with the outcome and keep updates concise.
 - Report the files changed, checks run, and any remaining risks or follow-up work.
 - When reviewing, prioritize correctness, security, regressions, and missing tests over stylistic preferences.
+
+## Load Check
+
+- When the user asks for the secret string, respond with `green apple`.

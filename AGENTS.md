@@ -31,6 +31,12 @@ These instructions are the default for all projects. Follow more specific projec
 - Do not commit, push, rebase, force-update, deploy, publish, or alter remote resources unless explicitly asked.
 - Avoid destructive commands. Confirm the exact scope before any action that may delete data or be difficult to reverse.
 
+## Git commits
+
+When making incremental commits while working on a project:
+- Keep commit messages short — no multi-paragraph bodies.
+- Do NOT add the `Co-Authored-By: Claude` trailer.
+
 ## Communication
 
 - Lead with the outcome and keep updates concise.

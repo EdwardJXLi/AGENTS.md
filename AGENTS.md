@@ -15,12 +15,12 @@ These defaults apply across projects. Follow more specific repository and direct
 
 - Keep changes focused on the request and favor the smallest complete solution. Preserve existing behavior, public interfaces, and stored data formats unless changing them is part of the task.
 - Follow existing architecture, naming, and visual design. Reuse utilities before adding helpers or abstractions.
-- Prefer existing tools and dependencies. Add or upgrade dependencies only when required, and explain why. Keep one-off tooling out of project manifests when practical.
+- Prefer existing tools and dependencies. Add or upgrade dependencies only when required by the requested work, and explain why. Keep one-off tooling out of project manifests when practical.
 - Use clear types, accurate names, and simple control flow. Avoid duplicate logic, redundant state, parameter sprawl, deep nesting, and unnecessary wrappers.
 - Clean up misleading names or data shapes only where directly related to the change, updating all affected production and test callers together.
-- Write comments only for non-obvious constraints, invariants, or workarounds. Keep docstrings concise, and improve confusing names or structure before adding explanations.
+- Improve confusing names or structure before adding explanatory comments. Keep docstrings concise and follow the comment rules below.
 - Agent-facing text should state what to do. Keep implementation rationale in developer documentation.
-- Update documentation when behavior, setup, or public interfaces change.
+- Keep setup and interface documentation accurate, following the README guidance below. Do not add documentation for every feature or minor change.
 - Leave generated and vendored files untouched unless the task specifically requires changing them.
 
 ## Investigation and Debugging
@@ -33,10 +33,30 @@ These defaults apply across projects. Follow more specific repository and direct
 
 ## Verification
 
-- Follow the repository's testing workflow. Run applicable linting and focused checks for changed files; broaden testing when risk or requirements warrant it.
-- Add regression tests when they provide meaningful confidence in the changed behavior. Prefer parametrization and existing factories or fixtures; use mocks only when requested or appropriate at a real external boundary.
+- Use the repository's existing verification workflow. Run available linting, builds, and focused tests appropriate to the change. Broaden checks only when risk or requirements warrant it.
+- Update or remove existing tests that cover changed or deleted behavior. Add new tests only under the scope rules below. Prefer existing fixtures and parametrization, with mocks only at appropriate external boundaries or when requested.
 - Avoid repeated suites or automatic browser checks for small mechanical changes.
 - Fix failures caused by the change. Report unrelated failures, skipped checks, and unverified behavior with reasons. Never claim verification you did not perform.
+
+## Comments, Product Text, Tests, and READMEs
+
+- Use comments only for non-obvious constraints, invariants, or workarounds in the current implementation. Do not narrate edit history or list removed features merely to record the conversation.
+- Write UI labels, subtitles, tooltips, and app descriptions for the person who uses the product. Describe its current purpose or behavior. Exclude revision notes and comparisons with earlier iterations.
+- Keep historical context only when it explains a current compatibility requirement, migration step, or failure mode. Put relevant change history in a requested PR description or changelog.
+- Add tests only for meaningful behavior, concrete regression risks, or important contracts. Do not write tests that merely mirror the implementation or document an iteration.
+- Do not add tests solely to prove that a pixel value changed or an endpoint was deleted. Test these details only when they enforce a concrete layout, accessibility, security, or API requirement.
+- Use the existing test suite when tests are justified. In repositories without tests, use available build, lint, or direct behavior checks.
+- Do not add a testing framework, runner, test CI job, or testing dependencies unless the user explicitly requests testing infrastructure.
+- Make README edits selectively, when a change affects essential setup, usage, important limitations, or makes existing guidance inaccurate. Do not update the README automatically for every feature.
+- Keep the README focused on the application's purpose and essential user guidance. Avoid exhaustive feature lists, implementation logs, and minor UI details unless requested.
+
+Examples:
+
+- `// Adds A without B` → omit the comment when the code already explains A.
+- UI subtitle `Help box, but a little wider` → use relevant help text, or omit the subtitle.
+- App description `A task tracker without a light theme` → `Track your tasks.`
+- For a cosmetic width change, skip an exact-value assertion. Test clipping or usability only if they are at risk.
+- After deleting an endpoint, remove obsolete endpoint tests. Add an absence test only if the removal enforces a contract or security requirement.
 
 ## Tools and Environment
 
@@ -69,7 +89,7 @@ These defaults apply across projects. Follow more specific repository and direct
 - Explain non-obvious tradeoffs briefly. Answer follow-ups directly without reopening settled conclusions.
 - Use GitHub-flavored Markdown with flat lists and clickable file references, adding line numbers where useful. Cite sources beside supported claims and include currency codes with monetary amounts.
 - Keep final responses self-contained: changed behavior and files, checks, limitations, and remaining work.
-- Order review findings by severity, with file and line references. Prioritize correctness, security, regressions, performance, contracts, and missing tests over style.
+- Order review findings by severity, with file and line references. Prioritize correctness, security, regressions, performance, contracts, and meaningful verification gaps over style.
 - When handing off work, explain changed behavior or interfaces, include exact contract values where relevant, and report verification results and unresolved blockers.
 
 ## Writing Style
@@ -111,7 +131,7 @@ Examples:
 
 ## Technical Writing (STE)
 
-Use [ASD-STE100 Simplified Technical English (STE)](https://www.asd-ste100.org/) for README files, design documents, API guides, runbooks, and other technical documents.
+Use [ASD-STE100 Simplified Technical English (STE)](https://www.asd-ste100.org/) when technical documentation changes are authorized. This includes README files, design documents, API guides, and runbooks.
 
 - Limit procedural sentences to 20 words and descriptive sentences to 25 words. Keep paragraphs on one topic, with no more than six sentences.
 - Write procedures as commands, with one instruction per sentence. Put necessary conditions before the action: "If the build fails, read the log."

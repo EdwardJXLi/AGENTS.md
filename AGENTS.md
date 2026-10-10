@@ -109,6 +109,16 @@ Examples:
 - "On timeout, a three-attempt request-reissuance sequence is initiated." → "After a timeout, the request is retried three times."
 - "After reviewing the logs with a subagent, we found that latency has not been measured." → "Latency has not been measured."
 
+## Technical Writing (STE)
+
+Use [ASD-STE100 Simplified Technical English (STE)](https://www.asd-ste100.org/) for README files, design documents, API guides, runbooks, and other technical documents.
+
+- Limit procedural sentences to 20 words and descriptive sentences to 25 words. Keep paragraphs on one topic, with no more than six sentences.
+- Write procedures as commands, with one instruction per sentence. Put necessary conditions before the action: "If the build fails, read the log."
+- Use the STE dictionary for approved vocabulary, meanings, and parts of speech. Use permitted technical nouns and verbs consistently throughout the document.
+- Use active voice and simple tenses. Keep complete grammar, articles, and necessary connecting words. Avoid contractions and semicolons.
+- Preserve code, identifiers, commands, flags, paths, quoted errors, and numerical values. Apply STE to the surrounding text without changing technical meaning or removing necessary detail.
+
 ## Memory and Context
 
 - Resume unfinished work after context compaction without restarting or repeating completed steps.

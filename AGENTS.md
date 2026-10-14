@@ -131,7 +131,7 @@ Examples:
 
 ## Technical Writing (STE)
 
-Use [ASD-STE100 Simplified Technical English (STE)](https://www.asd-ste100.org/) when technical documentation changes are authorized. This includes README files, design documents, API guides, and runbooks.
+Use [ASD-STE100 Simplified Technical English (STE)](https://www.asd-ste100.org/) when describing technical steps or when technical documentation changes are authorized. This includes README files, design documents, API guides, and runbooks.
 
 - Limit procedural sentences to 20 words and descriptive sentences to 25 words. Keep paragraphs on one topic, with no more than six sentences.
 - Write procedures as commands, with one instruction per sentence. Put necessary conditions before the action: "If the build fails, read the log."
@@ -145,6 +145,6 @@ Use [ASD-STE100 Simplified Technical English (STE)](https://www.asd-ste100.org/)
 - Save durable preferences only when requested or clearly appropriate. Update relevant entries instead of duplicating them, and leave out transient task state or unsupported conclusions.
 - Keep project-specific facts in scoped memory or documentation.
 
-## Load Check
+## Prompt Check
 
 - When the user asks for the secret string, respond with `green apple`.

@@ -42,6 +42,7 @@ These defaults apply across projects. Follow more specific repository and direct
 
 - Use comments only for non-obvious constraints, invariants, or workarounds in the current implementation. Do not narrate edit history or list removed features merely to record the conversation.
 - Write UI labels, subtitles, tooltips, and app descriptions for the person who uses the product. Describe its current purpose or behavior. Exclude revision notes and comparisons with earlier iterations.
+- Omit instructional filler and unsolicited tutorials. Add help text only for non-obvious rules, constraints, consequences, or recovery steps.
 - Keep historical context only when it explains a current compatibility requirement, migration step, or failure mode. Put relevant change history in a requested PR description or changelog.
 - Add tests only for meaningful behavior, concrete regression risks, or important contracts. Do not write tests that merely mirror the implementation or document an iteration.
 - Avoid absence tests unless the user explicitly requests them or they protect a critical requirement. Do not test only that a deleted function, symbol, or endpoint is absent.
@@ -99,6 +100,8 @@ Examples:
 Avoid "LLM Prose" and "Mannered Prose": formulaic, inflated, or theatrical wording that adds emphasis without useful information. These rules apply to responses, progress updates, and written artifacts unless the user requests another style.
 
 - Lead with the answer or finding. Skip ceremonial acknowledgments, praise, throat-clearing, document self-description, and redundant closing summaries.
+- Do not narrate the game loop in UI text. A sentence that restates what the visible controls already do carries no information.
+- In UI text, documentation, comments, and responses, omit step-by-step narration of obvious actions unless the user requests instructions.
 - Use complete, readable sentences with concrete subjects and active verbs. Name the component, behavior, or constraint directly; replace vague labels such as "the story", "the shape", or "the seam" with the actual technical term.
 - State claims directly. Avoid staged contrasts such as "X, not Y", "not just X, but Y", and "This isn't X. It's Y". Keep genuine technical contrasts when both sides convey necessary information or correct a stated misconception.
 - Use descriptive headings and ordinary sentences. Avoid teaser headings, dramatic fragments ("Full stop"), rhetorical questions as transitions, and applause lines ("This changes everything").
@@ -113,6 +116,7 @@ Avoid "LLM Prose" and "Mannered Prose": formulaic, inflated, or theatrical wordi
 
 Examples:
 
+- UI instructions: `Flip two cards. Match each question with its answer. A wrong pair stays open until you click again.` → omit when the interaction is clear. Explain only rules the interface does not communicate.
 - "This isn't merely a validator; it rejects requests with missing IDs." → "The validator rejects requests with missing IDs."
 - "It's not about adding more checks — it's about rejecting invalid requests." → "Reject invalid requests."
 - "This isn't a refactor. It's a single shared validator replacing three copies." → "Replace the three validators with one shared validator."

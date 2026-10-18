@@ -153,8 +153,16 @@ Use [ASD-STE100 Simplified Technical English (STE)](https://www.asd-ste100.org/)
 ## Memory and Context
 
 - Resume unfinished work after context compaction without restarting or repeating completed steps.
-- Save durable preferences only when requested or clearly appropriate. Update relevant entries instead of duplicating them, and leave out transient task state or unsupported conclusions.
-- Keep project-specific facts in scoped memory or documentation.
+- Consult relevant memories before substantial research, codebase exploration, or debugging.
+- Proactively save verified lessons after research, difficult fixes, repeated corrections, or before a handoff. Do not wait for a request, but skip writes when nothing reusable was learned.
+- Save research conclusions, constraints, decisions, and reasons to reject alternatives. Include source links and dates for changing facts. Link to detailed research rather than copying it.
+- Save useful codebase entry points, data flow, configuration locations, and test commands with searchable paths or symbols. Avoid exhaustive inventories.
+- Save debugging recipes with symptoms, causes, diagnostic commands, fixes, and applicable conditions. Record failed approaches only when understood and likely to recur.
+- Save verified environment constraints and working alternatives, such as Firefox working when Chrome is unavailable, with required paths or flags. One launch failure does not prove a tool is absent.
+- Save durable user preferences and explicit corrections. Keep one-off requests task-scoped, and do not treat agent suggestions as user preferences.
+- Use existing memory tools and the narrowest scope: global for user preferences, project for repository facts, environment for machine facts. Keep maintained setup and technical decisions in repository documentation.
+- Keep entries concise and actionable, with evidence or verification commands where useful. Merge duplicates and correct stale entries. Current instructions and verified observations override memory. Recheck volatile facts.
+- Keep task progress, pending actions, temporary failures, and hypotheses in session notes. Exclude transcripts, raw logs, secrets, and unnecessary private data from durable memory. Do not create memory infrastructure for routine findings.
 
 ## Prompt Check
 

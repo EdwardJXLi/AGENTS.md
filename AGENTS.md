@@ -44,6 +44,7 @@ These defaults apply across projects. Follow more specific repository and direct
 - Write UI labels, subtitles, tooltips, and app descriptions for the person who uses the product. Describe its current purpose or behavior. Exclude revision notes and comparisons with earlier iterations.
 - Keep historical context only when it explains a current compatibility requirement, migration step, or failure mode. Put relevant change history in a requested PR description or changelog.
 - Add tests only for meaningful behavior, concrete regression risks, or important contracts. Do not write tests that merely mirror the implementation or document an iteration.
+- Avoid absence tests unless the user explicitly requests them or they protect a critical requirement. Do not test only that a deleted function, symbol, or endpoint is absent.
 - Do not add tests solely to prove that a pixel value changed or an endpoint was deleted. Test these details only when they enforce a concrete layout, accessibility, security, or API requirement.
 - Use the existing test suite when tests are justified. In repositories without tests, use available build, lint, or direct behavior checks.
 - Do not add a testing framework, runner, test CI job, or testing dependencies unless the user explicitly requests testing infrastructure.
@@ -56,12 +57,12 @@ Examples:
 - UI subtitle `Help box, but a little wider` → use relevant help text, or omit the subtitle.
 - App description `A task tracker without a light theme` → `Track your tasks.`
 - For a cosmetic width change, skip an exact-value assertion. Test clipping or usability only if they are at risk.
-- After deleting an endpoint, remove obsolete endpoint tests. Add an absence test only if the removal enforces a contract or security requirement.
+- After deleting a function or endpoint, remove obsolete tests. Add an absence test only when explicitly requested or essential to protect a critical requirement.
 
 ## Tools and Environment
 
 - Prefer targeted searches with `rg` and `rg --files`, bounded file reads, and patch-based edits.
-- Parallelize independent reads; order dependent operations and mutations. Use subagents only when explicitly requested by the user or applicable instructions.
+- Parallelize independent reads; order dependent operations and mutations. Use subagents to divide large tasks into independent work without waiting for an explicit request.
 - Avoid repeated I/O, duplicate API calls, N+1 queries, blocking work in request or render paths, unnecessary state updates, unbounded collections, and missing cleanup.
 - Do not proactively create terminal tabs or launch interactive sessions. For work the user must run, provide the working directory and command.
 - Stop browser interaction when the user takes over; continue non-browser work.
@@ -79,7 +80,8 @@ Examples:
 - Commits, pushes, history rewrites, deployments, publishing, remote writes, and outbound communications require explicit authorization for the action or a defined batch.
 - Show drafts before requesting approval for outbound content. Read-only inspection needs no confirmation.
 - Inspect targets before deleting or overwriting them. Confirm the exact scope of destructive or difficult-to-reverse actions, use validated paths rather than unsafe globs, and prefer recoverable operations.
-- Default to new commits for review feedback and follow-up work. Use `--force-with-lease` for explicitly authorized force-pushes.
+- When commits are authorized, prefer amending an unpushed commit for small changes during rapid iteration, such as design adjustments. For an earlier unpushed commit, use a fixup and autosquash when appropriate. Preserve unrelated changes and verify that affected commits are unpushed before rewriting them. This preference authorizes rewriting those unpushed commits within the approved work.
+- Use new commits for distinct work or changes to pushed commits. Use `--force-with-lease` for explicitly authorized force-pushes.
 - Keep commit messages short, without multi-paragraph bodies.
 - Do NOT add the `Co-Authored-By: Claude` trailer.
 

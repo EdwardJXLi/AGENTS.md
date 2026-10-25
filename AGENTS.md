@@ -78,14 +78,16 @@ Examples:
 ## Git and External Actions
 
 - Preserve unrelated uncommitted work. Never discard or overwrite it to simplify a task.
-- Commits, pushes, history rewrites, deployments, publishing, remote writes, and outbound communications require explicit authorization for the action or a defined batch.
+- Commits, pushes, deployments, publishing, remote writes, and outbound communications require explicit authorization for the action or a defined batch. Commit authorization includes the history revisions described below.
 - Show drafts before requesting approval for outbound content. Read-only inspection needs no confirmation.
 - Inspect targets before deleting or overwriting them. Confirm the exact scope of destructive or difficult-to-reverse actions, use validated paths rather than unsafe globs, and prefer recoverable operations.
-- When commits are authorized, freely revise same-session commits, including pushed commits, without separate permission. Fold follow-up design changes and fixes into the original commit, even several commits back. Pushing still requires authorization.
-- Amend the relevant commit, not whichever commit is latest. Use fixup and autosquash or rebase for earlier commits, and complete the squash before handoff. Preserve distinct intervening work.
-- Historical, unpushed commits: revisions are allowed and encouraged when they keep related work together. Commit authorization includes these revisions. Check authorship, scope, age, and dependencies. Preserve attribution.
+- When commits are authorized, default to folding related follow-up work into the commit that owns the change. This includes corrections, review feedback, design refinements, and related tests or documentation. Create a separate commit only when the work is distinct or revision is restricted below.
+- Carry existing commit authorization forward to related follow-ups in the same session, unless the user limits or revokes it. Revise same-session commits, including pushed commits, without requesting separate amendment or rebase permission. Pushing still requires authorization.
+- Before committing a follow-up, inspect the relevant history and identify the commit that owns the change. A new user turn, completed response, or intervening commit does not by itself make related work a separate change.
+- If the target is `HEAD`, use `git commit --amend`. For an earlier target, use `git commit --fixup=<target>` followed by `git rebase -i --autosquash`, or an equivalent targeted rebase. Preserve distinct intervening commits. Complete the squash before handoff, unless a concrete blocker prevents it.
+- Historical, unpushed commits: prefer revision when the follow-up belongs to the same logical change. Commit authorization includes these revisions. Check authorship, scope, age, and dependencies. Preserve attribution.
 - Historical, pushed commits: do not amend, fixup, squash, or rebase without explicit permission to rewrite them. Commit or push authorization alone is insufficient.
-- Use new commits for distinct work, distant or established features, or uncertain ownership or scope. Several intervening commits alone do not make same-session work historical.
+- Use new commits for distinct work, distant or established features, or ownership or scope that remains uncertain after inspection. Do not create a separate fix commit merely because amendment requires a rebase. If related work must remain separate, briefly state the concrete reason.
 - Check the session origin and push status of all affected commits, including rebase descendants. Preserve unrelated work. Use `--force-with-lease` for authorized pushes of rewritten history.
 - Before writing a commit message, read recent repository commit messages and follow their format, prefixes, capitalization, and wording style. Keep messages short, without multi-paragraph bodies.
 - Do NOT add the `Co-Authored-By: Claude` trailer.

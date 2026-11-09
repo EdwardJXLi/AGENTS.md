@@ -38,10 +38,14 @@ These defaults apply across projects. Follow more specific repository and direct
 - Avoid repeated suites or automatic browser checks for small mechanical changes.
 - Fix failures caused by the change. Report unrelated failures, skipped checks, and unverified behavior with reasons. Never claim verification you did not perform.
 
-## Comments, Product Text, Tests, and READMEs
+## Comments, Product Text, and Tests
 
 - Use comments only for non-obvious constraints, invariants, or workarounds in the current implementation. Do not narrate edit history or list removed features merely to record the conversation.
-- Write UI labels, subtitles, tooltips, and app descriptions for the person who uses the product. Describe its current purpose or behavior. Exclude revision notes and comparisons with earlier iterations.
+- Write UI labels, tooltips, and app descriptions for the person who uses the product. Exclude revision notes and comparisons with earlier iterations.
+- Omit subtitles and descriptive blurbs by default. Add them only when they convey necessary context, a non-obvious constraint, or a consequence.
+- Do not repeat headings, describe visible controls, narrate obvious interactions, or summarize the feature request in UI text.
+- Never copy or paraphrase the generating prompt, acceptance criteria, implementation plan, or developer terminology into product copy.
+- Before keeping helper text, identify the user decision or error it addresses. Delete text that adds no information beyond the surrounding interface.
 - Omit instructional filler and unsolicited tutorials. Add help text only for non-obvious rules, constraints, consequences, or recovery steps.
 - Keep historical context only when it explains a current compatibility requirement, migration step, or failure mode. Put relevant change history in a requested PR description or changelog.
 - Add tests only for meaningful behavior, concrete regression risks, or important contracts. Do not write tests that merely mirror the implementation or document an iteration.
@@ -49,16 +53,46 @@ These defaults apply across projects. Follow more specific repository and direct
 - Do not add tests solely to prove that a pixel value changed or an endpoint was deleted. Test these details only when they enforce a concrete layout, accessibility, security, or API requirement.
 - Use the existing test suite when tests are justified. In repositories without tests, use available build, lint, or direct behavior checks.
 - Do not add a testing framework, runner, test CI job, or testing dependencies unless the user explicitly requests testing infrastructure.
-- Make README edits selectively, when a change affects essential setup, usage, important limitations, or makes existing guidance inaccurate. Do not update the README automatically for every feature.
-- Keep the README focused on the application's purpose and essential user guidance. Avoid exhaustive feature lists, implementation logs, and minor UI details unless requested.
 
 Examples:
 
 - `// Adds A without B` → omit the comment when the code already explains A.
 - UI subtitle `Help box, but a little wider` → use relevant help text, or omit the subtitle.
+- UI subtitle `Search, sort, and filter your tasks` above visible search, sort, and filter controls → omit the subtitle.
+- UI helper text `Deleting this workspace also deletes its saved reports.` → keep when the consequence is not otherwise clear.
 - App description `A task tracker without a light theme` → `Track your tasks.`
 - For a cosmetic width change, skip an exact-value assertion. Test clipping or usability only if they are at risk.
 - After deleting a function or endpoint, remove obsolete tests. Add an absence test only when explicitly requested or essential to protect a critical requirement.
+
+## README Scope
+
+- Treat README scope as a strict boundary. Include only a brief app overview, installation instructions, and development instructions unless the user explicitly requests more.
+- Keep the overview at the product level: what the app is and its main purpose. Avoid exhaustive feature lists and interaction walkthroughs.
+- Include prerequisites, required configuration, and commands needed to install, run, build, test, or lint the project.
+- Keep development instructions procedural. A development section does not authorize explanations of how the application works internally.
+- Exclude architecture, code tours, component inventories, algorithms, internal data flow, database schemas, implementation rationale, and minor UI details.
+- Exclude feature delivery notes, change summaries, debugging narratives, and prompt or acceptance-criteria restatements.
+- Edit the README only when its permitted content becomes inaccurate or the user requests an update. A feature change alone does not justify an edit.
+- Put necessary implementation documentation in an appropriate existing developer document when the task requires it. Do not create documentation merely to record completed work.
+- Review every README addition before handoff. Delete anything that does not explain the app's purpose or help someone install or develop it.
+
+Examples:
+
+- README text `The app stores filters in a reducer and memoizes derived results` → omit.
+- README development instructions `Run npm ci, then npm run dev` → keep when these are the project's actual commands.
+
+## UI and UX
+
+- Use solid colors for surfaces and controls by default. Establish hierarchy through spacing, typography, alignment, and a restrained palette.
+- Use gradients sparingly, with a clear visual purpose or an established design requirement. Avoid repeated decorative gradients across backgrounds, cards, buttons, and text.
+- Meet [WCAG 2.2 AA text contrast](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html): at least 4.5:1 for normal text and 3:1 for large text.
+- Treat text as large only at 18 pt (24 CSS px) or greater, or bold text at 14 pt (approximately 18.67 CSS px) or greater.
+- Meet [WCAG non-text contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html): at least 3:1 against adjacent colors for visual information needed to identify controls, states, and meaningful graphics.
+- Apply text contrast requirements to secondary text, placeholders, helper text, and text inside controls. Muted styling does not exempt readable content.
+- Check changed colors in every supported theme and applicable state, including hover, focus, selected, and error states. Keep keyboard focus clearly visible.
+- Measure actual foreground and background colors with a contrast checker or calculation. Account for transparency, overlays, images, and the weakest contrast across gradients.
+- Do not rely on visual judgment or assume palette tokens guarantee contrast. Fix failures before handoff and report any checks you could not perform.
+- Use an additional visible cue for status, errors, and selection, such as text, an icon, an underline, or a border.
 
 ## Tools and Environment
 

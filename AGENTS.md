@@ -38,15 +38,26 @@ These defaults apply across projects. Follow more specific repository and direct
 - Avoid repeated suites or automatic browser checks for small mechanical changes.
 - Fix failures caused by the change. Report unrelated failures, skipped checks, and unverified behavior with reasons. Never claim verification you did not perform.
 
-## Comments, Product Text, and Tests
+## User-facing UI copy
+
+- Start with the requested content, the labels that identify it, and the controls people need. Leave optional introductions, taglines, badges, and footer notes out by default. Add help where someone could miss a requirement, consequence, or recovery action.
+- Give a reference page a descriptive title and start the entries. Omit sentences that pitch the page, describe its format, count the entries again, or promise what the reader will find.
+- Keep the generating prompt, build constraints, acceptance criteria, and revision notes out of interface copy. Report implementation details in the handoff when relevant. A request for a single file, system fonts, or no tracking does not request a public claim about those choices. Mention a verified implementation fact only when it affects a visitor's decision, such as whether a sensitive file leaves their device.
+- Label what the visitor is seeing. If data freshness matters, state its status once beside the data. Explain an unavailable feature only when someone would reasonably expect it there and needs to act differently.
+- Check the finished copy for U+00B7 and U+2022 between words or fields, even in a single short line. For HTML, include entity-decoded text and separators added with CSS. Replace each decorative match before delivery.
+- Before handoff, read the copy in screen order, including badges and footers. For each unrequested line, name what the visitor would lose if it disappeared. If nothing is lost or the surrounding interface already supplies the answer, delete the line without replacing it. Preserve accessible names, useful instructions, and required disclosures.
+
+Examples:
+
+- Above an HTTP reference, omit `A compact field guide to six responses you’ll meet while debugging HTTP.` Use `HTTP status codes` as the title. Keep the search label and RFC links.
+- In a reference-page footer, delete `Single local file · no remote assets, fonts, or tracking` without replacement.
+- On a weekday timetable, delete `Published weekday times. This is not a live service feed.` If scheduled and live departures appear together, label each where it appears.
+- UI helper text `Deleting this workspace also deletes its saved reports.` → keep when the consequence is not otherwise clear.
+- App description `A task tracker without a light theme` → `Track your tasks.`
+
+## Comments and Tests
 
 - Use comments only for non-obvious constraints, invariants, or workarounds in the current implementation. Do not narrate edit history or list removed features merely to record the conversation.
-- Write UI labels, tooltips, and app descriptions for the person who uses the product. Exclude revision notes and comparisons with earlier iterations.
-- Omit subtitles and descriptive blurbs by default. Add them only when they convey necessary context, a non-obvious constraint, or a consequence.
-- Do not repeat headings, describe visible controls, narrate obvious interactions, or summarize the feature request in UI text.
-- Never copy or paraphrase the generating prompt, acceptance criteria, implementation plan, or developer terminology into product copy.
-- Before keeping helper text, identify the user decision or error it addresses. Delete text that adds no information beyond the surrounding interface.
-- Omit instructional filler and unsolicited tutorials. Add help text only for non-obvious rules, constraints, consequences, or recovery steps.
 - Keep historical context only when it explains a current compatibility requirement, migration step, or failure mode. Put relevant change history in a requested PR description or changelog.
 - Add tests only for meaningful behavior, concrete regression risks, or important contracts. Do not write tests that merely mirror the implementation or document an iteration.
 - Avoid absence tests unless the user explicitly requests them or they protect a critical requirement. Do not test only that a deleted function, symbol, or endpoint is absent.
@@ -57,10 +68,6 @@ These defaults apply across projects. Follow more specific repository and direct
 Examples:
 
 - `// Adds A without B` → omit the comment when the code already explains A.
-- UI subtitle `Help box, but a little wider` → use relevant help text, or omit the subtitle.
-- UI subtitle `Search, sort, and filter your tasks` above visible search, sort, and filter controls → omit the subtitle.
-- UI helper text `Deleting this workspace also deletes its saved reports.` → keep when the consequence is not otherwise clear.
-- App description `A task tracker without a light theme` → `Track your tasks.`
 - For a cosmetic width change, skip an exact-value assertion. Test clipping or usability only if they are at risk.
 - After deleting a function or endpoint, remove obsolete tests. Add an absence test only when explicitly requested or essential to protect a critical requirement.
 
@@ -128,23 +135,44 @@ Examples:
 Avoid "LLM Prose" and "Mannered Prose": formulaic, inflated, or theatrical wording that adds emphasis without useful information. These rules apply to responses, progress updates, and written artifacts unless the user requests another style.
 
 - Lead with the answer or finding. Skip ceremonial acknowledgments, praise, throat-clearing, document self-description, and redundant closing summaries.
+- Spend the most care on the claim the reader will rely on. Keep numbers that help someone reproduce a result or make a decision. If you rank concerns, explain why one could change the decision sooner than another. Preserve required identifiers, measurements, and proof steps.
+- Write for the place the piece will appear. Read a spoken answer aloud. In a short email, put the practical answer where the recipient can act on it. Use dates, status lines, signatures, or numbered sections when the audience or an actual template calls for them.
 - Do not narrate the game loop in UI text. A sentence that restates what the visible controls already do carries no information.
 - In UI text, documentation, comments, and responses, omit step-by-step narration of obvious actions unless the user requests instructions.
-- When instructions are needed, use natural phrasing and connect related ideas. Avoid strings of clipped commands and mechanical descriptions of each interaction. Brevity alone does not make writing natural. Do not add slang or a playful voice merely to sound human.
+- In everyday instructions, connect actions the reader carries out in one motion or sequence. Use “and then” for order, “while” for overlap, or “until” for a stopping point when that relationship matters. Give a decision or a step that needs its own check a separate sentence. Avoid adding slang just to sound conversational.
+- Under a procedural heading, start with the first action or the condition that changes it. Skip directions to use the document and introductions that paraphrase the next command. Keep a technical definition when the reader needs the term. If the consequence is what matters, state it directly.
+- On signs, give the verified facts people need at that location and the choices available to them. Omit generic cautions and unverified details about the site.
 - Use complete, readable sentences with concrete subjects and active verbs. Name the component, behavior, or constraint directly; replace vague labels such as "the story", "the shape", or "the seam" with the actual technical term.
+- Put the action in the verb. Write "the parser validates the header" for "the parser performs validation of the header." Use "is" or "has" when giving a definition or describing an attribute.
+- Cut trailing phrases such as "highlighting the importance of" when they only tell the reader how to interpret a fact. If the fact has a relevant consequence, state what happened.
+- Attribute opinions to the people or publications that expressed them. One maintainer's comment supports a claim about that maintainer. Claim wider agreement only when the sources show it.
+- Spell out what "linked to" means. If the evidence establishes only timing, say which event came first. State a cause only when the evidence supports it.
+- Use "from X to Y" when the endpoints describe a scale, sequence, or path. If X and Y are separate examples, name them directly.
 - State claims directly. Avoid staged contrasts such as "X, not Y", "not just X, but Y", and "This isn't X. It's Y". Keep genuine technical contrasts when both sides convey necessary information or correct a stated misconception.
-- Use descriptive headings and ordinary sentences. Avoid teaser headings, dramatic fragments ("Full stop"), rhetorical questions as transitions, and applause lines ("This changes everything").
+- Add a subheading when it helps readers find a distinct topic. In a short answer, go straight from the claim to its explanation or calculation. Omit labels such as “Why it runs longer” and “The calculation,” including bold text used as a heading. Keep headings that the document format requires. Avoid teaser headings, dramatic fragments ("Full stop"), rhetorical questions as transitions, and applause lines ("This changes everything").
 - Avoid stock AI and marketing language such as "delve", "leverage", "seamless", "robust", "game-changing", "it's worth noting", and "at its core". Describe the mechanism or guarantee instead. Keep terms with a precise technical meaning in context.
 - Describe systems literally rather than saying code "wants", "knows", "earns", or "forgets". Use analogies only when they make a difficult concept clearer than a literal explanation.
-- Let sentence length and paragraph structure follow the content. Avoid forced triads, repeated sentence templates, and excessive bold labels.
+- In fiction, use background details when a character has a reason to notice or mention them. Let dialogue serve what the speaker wants in that moment. If an action already conveys the feeling, let the scene end there.
+- Avoid walls of text. Keep a cause and its consequence in the same paragraph, then break when the reader moves to a different question. If someone needs to look up a step, a rule, or a value, give it a list item or table row they can find at a glance. Avoid forced triads, repeated sentence templates, and excessive bold labels.
+- Check paragraph openings such as "Furthermore" and "On the other hand." Keep a transition when it explains how the new point follows from the previous one.
+- Give examples that add a detail the reader can use. For a rule, show a case where it changes the result.
+- In math explanations, name the group or base behind each denominator and check the arithmetic in the prose as well as the working. Answer the reader’s question once. When a result needs interpretation, give it a concrete meaning and stop. Cut closing sentences that quote the question back, restate a definition, or explain the same result a second time. Keep the steps needed to follow a proof.
 - Use em dashes rarely. Prefer commas, colons, parentheses, or separate sentences. Do not replace em dashes with double hyphens.
-- Avoid decorative middle dots (`·`) in UI labels and metadata. Prefer spacing, layout, or plain wording; use dot separators only when required by the existing design or explicitly requested.
+- Never use a middle dot (U+00B7) or bullet (U+2022) as an inline separator in visible text, including chat replies. Separate metadata fields with commas or line breaks. Preserve these characters in names, quotations, and mathematical notation.
 - Be concise by removing filler and repetition. Preserve technical detail, examples, numbers, necessary context, and meaningful uncertainty. Do not shorten explanations into cryptic fragments or omit reasoning needed to understand a decision.
+- When evidence is missing, identify what you checked and what remains unknown. Limit claims about missing information to the sources you examined.
+- Keep the qualifier that describes the uncertainty. Write "The lock may cause the delay" for "The lock could perhaps potentially cause the delay."
+- When asked to recommend an option, give the criterion that decides the choice. If the answer depends on a missing fact, name it. Give competing options equal weight only when the evidence warrants it.
+- For a short design decision, picture the reply you would send to the engineer who asked. Explain why the choice matters in prose, then choose the format that makes the details easiest to use. Use bullets for independent rules, numbered steps when order matters, and a compact table when several cases share the same fields. Give a longer design headings for decisions readers need to look up.
+- Omit forecasts that could end any report on the topic. Identify the specific plan or open question when discussing future work.
 - Keep authoring-process narration about tools, subagents, and research passes out of finished documents. State relevant limitations directly, such as "Latency has not been measured". Continue reporting checks and blockers in task updates.
 - Before sending, check for repeated claims, staged contrasts, vague abstractions, and unnecessary emphasis. Rewrite awkward passages around their actual meaning rather than swapping individual words for synonyms.
 
 Examples:
 
+- “Fold the sheet lengthwise. Pinch the ends. Push them together.” → “Fold the sheet lengthwise, and then push the ends toward each other until the slit opens.”
+- Under “Back up the catalog before an import,” omit “Use this runbook before every catalog import.” Keep “Borrowers can still check out books while the backup runs.” If the reader needs a recovery instruction, replace “The backup is a snapshot” with “If you restore this copy, re-enter any checkouts made after the backup.”
+- If a runner asks what an average lap time means, “At an even pace, he would have run both laps in 50.46 seconds” interprets the result. If the working already makes that point, end there.
 - UI instructions: `Flip two cards. Match each question with its answer. A wrong pair stays open until you click again.` → omit when the interaction is clear. If instructions are needed: `Find the answer to each question by turning over cards. If they don't match, click again to turn them back over.`
 - "This isn't merely a validator; it rejects requests with missing IDs." → "The validator rejects requests with missing IDs."
 - "It's not about adding more checks — it's about rejecting invalid requests." → "Reject invalid requests."
@@ -157,19 +185,44 @@ Examples:
 - "The request failed — the token had expired — so the client prompted for login." → "The token had expired, so the request failed and the client prompted for login."
 - "The tests passed — deployment is still pending." → "The tests passed. Deployment is still pending."
 - UI label: `Save · Continue` → `Save and continue`.
-- UI metadata: `Projects · 12 active · Updated today` → a `Projects` heading with `12 active projects` and `Updated today` on separate lines.
+- Under “FOSDEM 2025 schedule,” write “1–2 February in Brussels.” Put “Times in CET” beside the timetable.
 - "It's worth noting that the access token expired." → "The access token expired."
 - "One guard. Zero surprises. The validator rejects empty IDs." → "The validator rejects empty IDs."
 - "The shared resolution seam handles retry decisions." → "The shared retry logic determines whether to retry."
 - "On timeout, a three-attempt request-reissuance sequence is initiated." → "After a timeout, the request is retried three times."
 - "After reviewing the logs with a subagent, we found that latency has not been measured." → "Latency has not been measured."
+- "The restore took six hours, underscoring the importance of recovery planning." → "The restore took six hours." If a recovery target exists, compare the time with that target.
+- "The tool handles everything from CSV imports to dark mode." → "The tool imports CSV files and supports dark mode."
+- "Little is publicly known about the release date." → "The release notes give no date." Use this wording if the release notes were the only source checked.
+- "Both formats have their merits, and the choice depends on your needs." → "Choose CSV if the recipient needs to open the file in a spreadsheet." Use the recipient's actual requirement.
+- "A deny rule takes precedence. For example, deny rules get priority." → "If one rule allows a request and another denies it, the request is denied."
+
+## Design notes and technical explanations
+
+- Introduce the case before referring to it. Follow the same input, object, or person through the part of the design that needs explaining. Put the reason beside the choice it motivates, even when this changes the order of topics in the brief. Keep the facts of the example intact.
+- During revision, try to find one rule, value, or expected result in the draft. If finding it takes rereading a whole paragraph, pull the relevant items into a list or table. Keep each item short enough to scan and state each fact once. If two items only make sense together, explain their relationship in prose.
+- Let a requested acceptance case finish the explanation if it can do both jobs. Give the input and the observable result that would catch the likely mistake. Remove any earlier sentence that merely previews that same assertion.
+- In a derivation, say which assumption or identity permits a non-obvious step. Put that explanation beside the equation it justifies.
+
+Examples:
+
+- Software design. “Store the chapter ID. Keep the chapter number for display. Do not use the number in bookmarks.” → “A reader who bookmarked chapter three should still find it after an editor moves it to the front of the book. Putting the chapter’s permanent ID in the bookmark lets us change the number on the page without breaking the reader’s link.”
+- Engineering. “The two-wire reading is 0.50 Ω. Each lead adds 0.15 Ω. The shunt is 0.20 Ω.” → “The 0.50 Ω reading includes 0.15 Ω from each test lead, leaving 0.20 Ω across the shunt.”
+- Mathematics. “The least-squares residual satisfies Aᵀr = 0. The residual is orthogonal to the column space.” → “At a least-squares solution, Aᵀr = 0. Each entry of Aᵀr is a column’s dot product with the residual r, so r is perpendicular to every column of A.”
+
+A download client that uses `If-Range` with a strong ETag can resume a partial file. The server's response determines what to do with the saved bytes.
+
+| Server response | What the client does |
+| --- | --- |
+| 206 with the requested byte range | Append the returned bytes. |
+| 200 with the whole file | Replace the partial copy. Appending would duplicate the bytes already on disk. |
 
 ## Technical Writing (STE)
 
-Use [ASD-STE100 Simplified Technical English (STE)](https://www.asd-ste100.org/) when describing technical steps or when technical documentation changes are authorized. This includes README files, design documents, API guides, and runbooks.
+Use [ASD-STE100 Simplified Technical English (STE)](https://www.asd-ste100.org/) for technical procedures, including procedures within design documents, and for documents that require formal STE. Use the design-note guidance for explanatory prose.
 
-- Limit procedural sentences to 20 words and descriptive sentences to 25 words. Keep paragraphs on one topic, with no more than six sentences.
-- Write procedures as commands, with one instruction per sentence. Put necessary conditions before the action: "If the build fails, read the log."
+- In STE material, limit procedural sentences to 20 words and descriptive sentences to 25 words. Keep paragraphs on one topic, with no more than six sentences.
+- Write procedures as commands, with one instruction per sentence unless two actions must happen together. Keep the condition with its action, as in “When the status light turns green, release the button.”
 - Use the STE dictionary for approved vocabulary, meanings, and parts of speech. Use permitted technical nouns and verbs consistently throughout the document.
 - Use active voice and simple tenses. Keep complete grammar, articles, and necessary connecting words. Avoid contractions and semicolons.
 - Preserve code, identifiers, commands, flags, paths, quoted errors, and numerical values. Apply STE to the surrounding text without changing technical meaning or removing necessary detail.

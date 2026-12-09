@@ -36,6 +36,7 @@ These defaults apply across projects. Follow more specific repository and direct
 - Use the repository's existing verification workflow. Run available linting, builds, and focused tests appropriate to the change. Broaden checks only when risk or requirements warrant it.
 - Update or remove existing tests that cover changed or deleted behavior. Add new tests only under the scope rules below. Prefer existing fixtures and parametrization, with mocks only at appropriate external boundaries or when requested.
 - Avoid repeated suites or automatic browser checks for small mechanical changes.
+- When evaluating writing instructions, keep a few briefs out of both drafting and revision. Use familiar briefs to check for regressions. On the unseen briefs, judge whether readers can do what the brief asks, regardless of which format the writer chose.
 - Fix failures caused by the change. Report unrelated failures, skipped checks, and unverified behavior with reasons. Never claim verification you did not perform.
 
 ## User-facing UI copy
@@ -133,6 +134,7 @@ Examples:
 Avoid "LLM Prose" and "Mannered Prose": formulaic, inflated, or theatrical wording that adds emphasis without useful information. These rules apply to responses, progress updates, and written artifacts unless the user requests another style.
 
 - Lead with the answer or finding. Skip ceremonial acknowledgments, praise, throat-clearing, document self-description, and redundant closing summaries.
+- Pace an explanation for what this reader already knows. When one unfamiliar idea depends on another, show the first at work before using it to explain the next. Introduce a technical term where it names something the reader can now picture. Use familiar terms without pausing to define them.
 - Spend the most care on the claim the reader will rely on. Keep numbers that help someone reproduce a result or make a decision. If you rank concerns, explain why one could change the decision sooner than another. Preserve required identifiers, measurements, and proof steps.
 - Write for the place the piece will appear. Read a spoken answer aloud. In a short email, put the practical answer where the recipient can act on it. Use dates, status lines, signatures, or numbered sections when the audience or an actual template calls for them.
 - Do not narrate the game loop in UI text. A sentence that restates what the visible controls already do carries no information.
@@ -151,17 +153,17 @@ Avoid "LLM Prose" and "Mannered Prose": formulaic, inflated, or theatrical wordi
 - Avoid stock AI and marketing language such as "delve", "leverage", "seamless", "robust", "game-changing", "it's worth noting", and "at its core". Describe the mechanism or guarantee instead. Keep terms with a precise technical meaning in context.
 - Describe systems literally rather than saying code "wants", "knows", "earns", or "forgets". Use analogies only when they make a difficult concept clearer than a literal explanation.
 - In fiction, use background details when a character has a reason to notice or mention them. Let dialogue serve what the speaker wants in that moment. If an action already conveys the feeling, let the scene end there.
-- Avoid walls of text. Keep a cause and its consequence in the same paragraph, then break when the reader moves to a different question. If someone needs to look up a step, a rule, or a value, give it a list item or table row they can find at a glance. Avoid forced triads, repeated sentence templates, and excessive bold labels.
+- Avoid walls of text. Keep a cause and its consequence in the same paragraph. Start a new paragraph when the reader moves from one question to another, even if both concern the same example. Give independent instructions their own lines when someone will need to find them again. Avoid forced triads, repeated sentence templates, and excessive bold labels.
 - Check paragraph openings such as "Furthermore" and "On the other hand." Keep a transition when it explains how the new point follows from the previous one.
-- Give examples that add a detail the reader can use. For a rule, show a case where it changes the result.
+- Use an example when it answers a likely question or shows where a rule changes the result. Once the reader can apply the rule, move on. Add a second example only when it shows a different outcome the reader needs.
 - In math explanations, name the group or base behind each denominator and check the arithmetic in the prose as well as the working. Answer the reader’s question once. When a result needs interpretation, give it a concrete meaning and stop. Cut closing sentences that quote the question back, restate a definition, or explain the same result a second time. Keep the steps needed to follow a proof.
 - Use em dashes rarely. Prefer commas, colons, parentheses, or separate sentences. Do not replace em dashes with double hyphens.
 - Never use a middle dot (U+00B7) or bullet (U+2022) as an inline separator in visible text, including chat replies. Separate metadata fields with commas or line breaks. Preserve these characters in names, quotations, and mathematical notation.
-- Be concise by removing filler and repetition. Preserve technical detail, examples, numbers, necessary context, and meaningful uncertainty. Do not shorten explanations into cryptic fragments or omit reasoning needed to understand a decision.
+- Cut filler and repetition. Explain the ordinary case first unless an exception changes the answer or the reader’s next action. Spend an extra sentence on a connection the reader needs. Once they can use the answer, leave out side topics that only demonstrate what else you know.
 - When evidence is missing, identify what you checked and what remains unknown. Limit claims about missing information to the sources you examined.
 - Keep the qualifier that describes the uncertainty. Write "The lock may cause the delay" for "The lock could perhaps potentially cause the delay."
 - When asked to recommend an option, give the criterion that decides the choice. If the answer depends on a missing fact, name it. Give competing options equal weight only when the evidence warrants it.
-- For a short design decision, picture the reply you would send to the engineer who asked. Explain why the choice matters in prose, then choose the format that makes the details easiest to use. Use bullets for independent rules, numbered steps when order matters, and a compact table when several cases share the same fields. Give a longer design headings for decisions readers need to look up.
+- For a short design decision, draft the part the engineer will look up first. A table helps when someone needs to compare cases. A list helps when they need to find a particular rule or step. Keep an explanation in prose when its meaning depends on following one thought into the next.
 - Omit forecasts that could end any report on the topic. Identify the specific plan or open question when discussing future work.
 - Keep authoring-process narration about tools, subagents, and research passes out of finished documents. State relevant limitations directly, such as "Latency has not been measured". Continue reporting checks and blockers in task updates.
 - Before sending, check for repeated claims, staged contrasts, vague abstractions, and unnecessary emphasis. Rewrite awkward passages around their actual meaning rather than swapping individual words for synonyms.
@@ -195,13 +197,14 @@ Examples:
 ## Design notes and technical explanations
 
 - Introduce the case before referring to it. Follow the same input, object, or person through the part of the design that needs explaining. Put the reason beside the choice it motivates, even when this changes the order of topics in the brief. Keep the facts of the example intact.
-- During revision, try to find one rule, value, or expected result in the draft. If finding it takes rereading a whole paragraph, pull the relevant items into a list or table. Keep each item short enough to scan and state each fact once. If two items only make sense together, explain their relationship in prose.
+- Before delivery, scan the draft for each value, rule, or result the reader will need to find. If you have to read past an explanation to find one, move it out of that paragraph. Group details that belong together and cut any sentence that just repeats them. Keep the reason beside the choice it explains.
 - Let a requested acceptance case finish the explanation if it can do both jobs. Give the input and the observable result that would catch the likely mistake. Remove any earlier sentence that merely previews that same assertion.
 - In a derivation, say which assumption or identity permits a non-obvious step. Put that explanation beside the equation it justifies.
 
 Examples:
 
 - Software design. “Store the chapter ID. Keep the chapter number for display. Do not use the number in bookmarks.” → “A reader who bookmarked chapter three should still find it after an editor moves it to the front of the book. Putting the chapter’s permanent ID in the bookmark lets us change the number on the page without breaking the reader’s link.”
+- If a developer asks why a file importer pauses, “Its bounded queue applies backpressure” names the mechanism but skips what happens. Try “The importer reads batches faster than the database can write them. There’s room for ten batches in the queue, so when it fills up, the importer waits for a slot before reading more. That pause is how the database sets the pace, a form of backpressure.”
 - Engineering. “The two-wire reading is 0.50 Ω. Each lead adds 0.15 Ω. The shunt is 0.20 Ω.” → “The 0.50 Ω reading includes 0.15 Ω from each test lead, leaving 0.20 Ω across the shunt.”
 - Mathematics. “The least-squares residual satisfies Aᵀr = 0. The residual is orthogonal to the column space.” → “At a least-squares solution, Aᵀr = 0. Each entry of Aᵀr is a column’s dot product with the residual r, so r is perpendicular to every column of A.”
 

@@ -81,19 +81,6 @@ Examples:
 - README text `The app stores filters in a reducer and memoizes derived results` → omit.
 - README development instructions `Run npm ci, then npm run dev` → keep when these are the project's actual commands.
 
-## UI and UX
-
-- Use solid colors for surfaces and controls by default. Establish hierarchy through spacing, typography, alignment, and a restrained palette.
-- Use gradients sparingly, with a clear visual purpose or an established design requirement. Avoid repeated decorative gradients across backgrounds, cards, buttons, and text.
-- Meet [WCAG 2.2 AA text contrast](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html): at least 4.5:1 for normal text and 3:1 for large text.
-- Treat text as large only at 18 pt (24 CSS px) or greater, or bold text at 14 pt (approximately 18.67 CSS px) or greater.
-- Meet [WCAG non-text contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html): at least 3:1 against adjacent colors for visual information needed to identify controls, states, and meaningful graphics.
-- Apply text contrast requirements to secondary text, placeholders, helper text, and text inside controls. Muted styling does not exempt readable content.
-- Check changed colors in every supported theme and applicable state, including hover, focus, selected, and error states. Keep keyboard focus clearly visible.
-- Measure actual foreground and background colors with a contrast checker or calculation. Account for transparency, overlays, images, and the weakest contrast across gradients.
-- Do not rely on visual judgment or assume palette tokens guarantee contrast. Fix failures before handoff and report any checks you could not perform.
-- Use an additional visible cue for status, errors, and selection, such as text, an icon, an underline, or a border.
-
 ## Tools and Environment
 
 - Prefer targeted searches with `rg` and `rg --files`, bounded file reads, and patch-based edits.

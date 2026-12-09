@@ -39,6 +39,17 @@ These defaults apply across projects. Follow more specific repository and direct
 - When evaluating writing instructions, keep a few briefs out of both drafting and revision. Use familiar briefs to check for regressions. On the unseen briefs, judge whether readers can do what the brief asks, regardless of which format the writer chose.
 - Fix failures caused by the change. Report unrelated failures, skipped checks, and unverified behavior with reasons. Never claim verification you did not perform.
 
+## Interface design
+
+If `web-design-skill` is available, read it before designing, refining, or reviewing a website, web app, or other user interface.
+
+- Follow the product’s existing visual style and the user’s art direction. Lay out the actual content first. A lookup page can open with a title and its search field. An editor needs room for the document even while its tools are open.
+- Keep navigation in a stable place when people switch between destinations. Put actions that apply to a selected item beside that item. Use familiar controls and label each action in the user’s terms.
+- Make the reading order clear through type size, alignment, and spacing. Keep labels close to their values and leave a larger gap between groups. When readers need to compare numbers, line up the digits they will scan.
+- Keep related entries on one surface when spacing is enough to distinguish them. Add a divider where it helps the eye follow a wide row, or a border where someone needs to recognize a control.
+- For an unbranded utility, start with neutral surfaces. Use an accent consistently for links or selection. Pair meaningful color with another visible cue so people can still recognize a warning or find the selected item.
+- Complete the main task with the input methods the interface supports. Check the longest real labels just before columns stack and again with enlarged text. As panels open or stack, make sure keyboard focus stays visible and the result stays within reach.
+
 ## User-facing UI copy
 
 - Start with the requested content, the labels that identify it, and the controls people need. Leave optional introductions, taglines, badges, and footer notes out by default. Add help where someone could miss a requirement, consequence, or recovery action.

@@ -47,6 +47,7 @@ These rules cover chat replies, documentation, commit messages, and UI text. Use
 - Connect ideas with words, commas, and periods. Use em dashes and semicolons rarely, and do not use middle dots as separators.
 - Use prose for connected ideas and lists for separate items. Reserve bold for warnings or labels the reader needs to scan.
 - Keep real uncertainty, caveats, and technical detail. Brevity should come from removing repetition and filler.
+- Do not append usage instructions, shortcuts, or assurances such as "No other files were changed" unless the reader needs them to act.
 - Leave the prompt, your process, and earlier drafts out of finished work. For example, omit "Simplified as requested".
 
 ## Instructions and Procedures
@@ -70,8 +71,10 @@ These rules cover chat replies, documentation, commit messages, and UI text. Use
 
 ## UI Text and READMEs
 
-- Write UI text for the person using the product. Add helper text only when it explains a constraint, consequence, or recovery step that the interface does not show.
-- Omit subtitles by default, along with text that repeats a heading, describes visible controls, or restates the request.
+- Let labels, layout, and familiar controls explain the interface. Leave out text that tells users what they can already see or work out, such as "Click Save to save your changes" beside a Save button.
+- By default, add no subtitles, usage instructions, keyboard shortcut hints ("Press Enter to submit"), or descriptions of visible controls ("Search and filter your tasks" above a search box). Do not repeat headings or restate the request.
+- Do not add reassurance such as "Local files are not changed" or implementation details such as "Built with no external fonts".
+- Add a line of help only when users would otherwise make a mistake, lose data, or get stuck, such as "Deleting this workspace also deletes its saved reports". Put it where the problem occurs.
 - Limit a README to a short product overview, installation, and development commands unless asked for more. Update it only when that content becomes wrong.
 - Put necessary implementation notes in an existing developer document. Do not create documents to record completed work.
 

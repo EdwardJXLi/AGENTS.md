@@ -93,28 +93,30 @@ Follow the existing design and the user's art direction first. The rules below a
 - Give every visual element a job: showing state, ordering information, or guiding someone to an action. If it is only there because the page looked plain, remove it.
 - Lay out the real content and controls first. Give the main task the most space and keep secondary details compact.
 - Separate content with spacing, alignment, and type size before adding borders or containers. Use a card only for a distinct object, such as an item someone can select or move.
-- Choose colors and type that suit the product and its audience. For an unbranded UI, start with neutral surfaces, solid colors, and one accent color.
+- Choose colors and type that suit the product and its audience. For an unbranded UI, use a flat white or neutral gray page, square corners, solid colors, one accent color, and one plain sans-serif font at normal letter spacing.
 - When avoiding one generic style, do not switch to another. Purple gradients on dark backgrounds and serif type on cream paper are both common AI defaults.
 - Show a badge or status indicator only for a state that changes and matters to the user, such as an error, a lost connection, or work in progress. Normal, permanent states need no badge.
 - Use icons from one consistent set, and only where they help people recognize an action or destination.
 - Use motion only to show a change, a result, or work in progress.
 
-Do not use these unless the user or the existing design calls for them:
+Do not use these or close variants of them, including subtle ones, unless the user or the existing design calls for them:
 
 - Arrows on every button
 - Dots between words
-- Eyebrows, meaning small uppercase or monospace labels above a heading
+- Small uppercase, letter-spaced, or monospace labels, either above a heading or as the heading
 - Pills or badges above the headline
 - Numbered sections, or slashes and codes that make headings look technical
 - One italic, colored, or gradient word in a headline
 - Instrument Serif, Fraunces, Playfair, or similar editorial serifs
-- Cream or beige backgrounds, especially with terracotta or sage accents
-- Purple or indigo gradients
-- Blurry glows behind the hero, glass blur, or dithering
-- Everything in a card, or cards inside cards
+- Extra-bold titles with tight letter spacing
+- Cream, beige, or tinted off-white backgrounds, especially with terracotta, sage, or teal accents
+- Decorative gradients of any color, including faint ones behind the page
+- Decorative lines, grids, textures, glows, glass blur, or dithering
+- Rounded corners on panels, buttons, inputs, and swatches
+- Everything in a card, cards inside cards, or a bordered panel around each area
 - Three icon cards in a row, or a page of identical cards in a grid
 - Colored left borders, or tabs sticking out of a card's edge
-- Sparkle icons, or emoji in headings, buttons, and navigation
+- Sparkle icons, or emoji and text symbols used as icons
 - Pulsing green dots, or permanent "Live", "Active", and "Verified" badges
 - Sections that fade in on scroll, or parallax
 
@@ -127,13 +129,13 @@ Do not use these unless the user or the existing design calls for them:
 
 Do not add:
 
-- Subtitles, slogans, or welcome messages
-- Usage instructions or keyboard shortcut hints
+- Subtitles or taglines under a title, slogans, or welcome messages
+- Usage instructions of any length, or keyboard shortcut hints, even for features the user asked you to support
 - Text that repeats a heading, a button, or a visible control
 - Instructions used as button labels
 - Reassurance about what the product does not do or change
 - Details about the tech stack, architecture, or server state
-- Wording from the prompt or brief
+- Wording or specifications from the prompt, such as dimensions and file formats the user cannot change
 - Marketing verbs such as "elevate", "supercharge", "unleash", "empower", and "unlock"
 - "Real" or "quiet" as filler adjectives
 - Strings of two-word sentences

@@ -19,7 +19,6 @@ These defaults apply to every project. More specific repository and directory in
 - Follow the project's architecture, naming, and visual design. Reuse existing utilities, tools, and dependencies, and explain any dependency you add.
 - Add abstractions, flags, fallbacks, and compatibility layers only for a need that exists now.
 - When you rename or reshape something, update every affected caller and test.
-- Comment only on constraints, invariants, or workarounds that the code cannot show. Leave out edit history, such as "now uses the new parser".
 - Edit generated or vendored files only when the task requires it.
 - Remove temporary files and debugging code that you created.
 
@@ -30,25 +29,33 @@ These defaults apply to every project. More specific repository and directory in
 - Check library APIs, versions, and model names against the installed source or current documentation.
 - Run the project's existing lint, build, and focused tests for the change. Broaden the checks when the risk justifies it.
 - Fix the cause of a failing check. Do not weaken tests, special-case their inputs, or bypass hooks to get a pass.
-- Add tests for meaningful behavior and real regression risks. Skip tests that repeat the code's own logic, assert exact colors or pixel sizes without a requirement, or only confirm that something was deleted. Do not add a test framework, test dependency, or test CI job unless the user asks for one.
 - Report failed checks, skipped checks, and unverified behavior.
+
+## Comments and Tests
+
+- Comment only on constraints, invariants, or workarounds that the code cannot show. Do not narrate edits.
+- Add tests for meaningful behavior and real regression risks. Skip tests that repeat the code's own logic, check cosmetic values, or only confirm that something was deleted.
+- Do not add a test framework, test dependency, or test CI job unless the user asks for one.
 
 ## Writing
 
-These rules cover chat replies, documentation, commit messages, and UI text. Use plain words, complete sentences, and specific facts.
+These rules cover chat replies, documentation, commit messages, and UI text.
 
-- Start with the answer, result, or decision. Leave out greetings, praise, introductions to the answer, and offers of further help.
-- Make each point once, in one form. Do not follow prose with a table, example, or summary that repeats it. Stop when the question is answered, without restating the conclusion.
+- Start with the answer, result, or decision. Use plain words, complete sentences, and specific facts.
+- Make each point once, in one form. Stop when the question is answered.
 - Match length to the request. A small question gets a few sentences without headings.
-- State what is true directly. Avoid setups such as "This isn't X, it's Y" unless the reader is likely to believe X.
-- Name the actual component, action, or number. Replace metaphors, labels you made up, and claims such as "this is a major improvement" with the fact: what changed, by how much, or what it affects.
-- Choose ordinary verbs, including "is" and "has". Avoid stock AI and marketing words such as "delve", "leverage", "robust", "seamless", and "crucial".
-- Vary sentences naturally. Avoid clipped fragments ("No config. No setup."), closing one-liners ("That's the real win."), questions you answer yourself ("The result?"), and lists padded to three items.
-- Connect ideas with words, commas, and periods. Use em dashes and semicolons rarely, and do not use middle dots as separators.
-- Use prose for connected ideas and lists for separate items. Reserve bold for warnings or labels the reader needs to scan.
-- Keep real uncertainty, caveats, and technical detail. Brevity should come from removing repetition and filler.
-- Do not append usage instructions, shortcuts, or assurances such as "No other files were changed" unless the reader needs them to act.
-- Leave the prompt, your process, and earlier drafts out of finished work. For example, omit "Simplified as requested".
+- Use prose for connected ideas and lists for separate items. Use bold sparingly.
+- Keep real uncertainty, caveats, and technical detail. Cut repetition and filler instead.
+
+Do not use:
+
+- Greetings, praise, closing summaries, or offers of further help
+- Contrasts that deny something nobody claimed
+- Dramatic fragments, closing one-liners, or questions you answer yourself
+- Stock AI and marketing words such as "delve", "leverage", "seamless", "robust", and "crucial"
+- Metaphors, or labels you made up, in place of the actual name
+- Frequent em dashes, or middle dots as separators
+- References to the prompt, your process, or earlier drafts in finished work
 
 ## Instructions and Procedures
 
@@ -71,28 +78,61 @@ These rules cover chat replies, documentation, commit messages, and UI text. Use
 
 ## UI Design
 
-Follow the existing design and the user's art direction first. Otherwise:
+Follow the existing design and the user's art direction first. The rules below apply where those leave a choice open.
 
-- Give every visual element a job: showing state, ordering information, or guiding someone to an action. Do not add decoration because a page looks plain.
-- Choose colors and type that suit the product. For an unbranded UI, start with neutral surfaces and one accent color. Avoid the two usual AI looks: purple or indigo gradients with blurry glows, and cream backgrounds with an editorial serif such as Instrument Serif, terracotta accents, and monospace labels.
-- Structure pages with spacing, alignment, and type size. Use a card only for a distinct object. Do not put every section in a card, nest cards, add colored left borders, or default to three icon cards in a row.
-- Start each section with its heading. Leave out eyebrows (small labels above a heading), pills above the headline, and section numbers such as "01 / Overview".
-- Keep a headline in one style, without a single italic or gradient word.
-- Show badges and status dots only for a state that changes and matters to the user, such as "Disconnected". Do not add permanent "Live" or "Verified" badges. Animate an indicator only while work is in progress.
-- Use one consistent icon set, and only where an icon aids recognition. Do not use emoji as icons, sparkle icons, or arrows on every button.
-- Use motion to show a change or a result. Leave out sections that fade in on scroll, parallax, glass blur, and dithering.
-- Do not invent statistics, testimonials, customer logos, or system readings. Omit them or mark them clearly as placeholders.
+- Give every visual element a job: showing state, ordering information, or guiding someone to an action. If it is only there because the page looked plain, remove it.
+- Lay out the real content and controls first. Give the main task the most space and keep secondary details compact.
+- Separate content with spacing, alignment, and type size before adding borders or containers. Use a card only for a distinct object, such as an item someone can select or move.
+- Choose colors and type that suit the product and its audience. For an unbranded UI, start with neutral surfaces, solid colors, and one accent color.
+- When avoiding one generic style, do not switch to another. Purple gradients on dark backgrounds and serif type on cream paper are both common AI defaults.
+- Show a badge or status indicator only for a state that changes and matters to the user, such as an error, a lost connection, or work in progress. Normal, permanent states need no badge.
+- Use icons from one consistent set, and only where they help people recognize an action or destination.
+- Use motion only to show a change, a result, or work in progress.
 
-## UI Text and READMEs
+Do not use these unless the user or the existing design calls for them:
 
-- Let labels, layout, and familiar controls explain the interface. Leave out text that tells users what they can already see or work out, such as "Click Save to save your changes" beside a Save button.
-- By default, add no subtitles, usage instructions, keyboard shortcut hints ("Press Enter to submit"), or descriptions of visible controls ("Search and filter your tasks" above a search box). Do not repeat headings or restate the request.
-- Do not add reassurance such as "Local files are not changed" or implementation details such as "Built with no external fonts".
-- Use literal wording: "Assign bugs and track progress" instead of "Supercharge your workflow". Leave out slogans, strings of two-word sentences, and "real" or "quiet" as filler adjectives.
-- Label buttons with the action, in the user's terms instead of internal field names. Do not use a button label to give instructions, such as a disabled "Select items to import".
-- Add a line of help only when users would otherwise make a mistake, lose data, or get stuck, such as "Deleting this workspace also deletes its saved reports". Put it where the problem occurs.
-- Limit a README to a short product overview, installation, and development commands unless asked for more. Update it only when that content becomes wrong.
-- Put necessary implementation notes in an existing developer document. Do not create documents to record completed work.
+- Arrows on every button
+- Dots between words
+- Eyebrows, meaning small uppercase or monospace labels above a heading
+- Pills or badges above the headline
+- Numbered sections, or slashes and codes that make headings look technical
+- One italic, colored, or gradient word in a headline
+- Instrument Serif, Fraunces, Playfair, or similar editorial serifs
+- Cream or beige backgrounds, especially with terracotta or sage accents
+- Purple or indigo gradients
+- Blurry glows behind the hero, glass blur, or dithering
+- Everything in a card, or cards inside cards
+- Three icon cards in a row, or a page of identical cards in a grid
+- Colored left borders, or tabs sticking out of a card's edge
+- Sparkle icons, or emoji in headings, buttons, and navigation
+- Pulsing green dots, or permanent "Live", "Active", and "Verified" badges
+- Sections that fade in on scroll, or parallax
+
+## UI Text
+
+- Let labels, layout, and familiar controls explain the interface.
+- Write in plain, literal words about the user's task. Name a page after what it contains.
+- Label buttons with the action, using the user's terms instead of internal field names.
+- Add a line of help only when users would otherwise make a mistake, lose data, or get stuck. Put it where the problem occurs.
+
+Do not add:
+
+- Subtitles, slogans, or welcome messages
+- Usage instructions or keyboard shortcut hints
+- Text that repeats a heading, a button, or a visible control
+- Instructions used as button labels
+- Reassurance about what the product does not do or change
+- Details about the tech stack, architecture, or server state
+- Wording from the prompt or brief
+- Marketing verbs such as "elevate", "supercharge", "unleash", "empower", and "unlock"
+- "Real" or "quiet" as filler adjectives
+- Strings of two-word sentences
+- Made-up stats, testimonials, customer logos, or system readings
+
+## READMEs and Documentation
+
+- Limit a README to a short product overview, installation, and development commands unless asked for more. Leave out architecture, feature lists, and change history.
+- Update a README only when that content becomes wrong. Do not create documents to record completed work.
 
 ## Tools
 

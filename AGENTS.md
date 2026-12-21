@@ -195,13 +195,14 @@ Keep a README to the critical information: what the project is, how to install i
 ## Git
 
 - Preserve uncommitted work that you did not create.
+- Stage only files and lines that are part of the change. Leave out renders, binaries, generated output, and unrelated edits, and say what was left out.
 - Match the format and tone of recent commit messages. Keep messages short, without multi-paragraph bodies or a `Co-Authored-By` trailer for an AI agent.
 - Commit authorization covers related follow-ups in the same session. Pushing always needs its own authorization.
-- Fold corrections, review feedback, and related tests or documentation into the commit that owns the change. Use `git commit --amend` for `HEAD`, or a fixup commit with an autosquash rebase for an earlier commit. Create a new commit for distinct work or when ownership is unclear. If related work has to stay separate, briefly say why.
+- Fold corrections, review feedback, and related tests or documentation into the unpushed commit that owns the change. Use `git commit --amend` for `HEAD`, or a fixup commit with an autosquash rebase for an earlier commit. Create a new commit for distinct work, such as a cleanup or a separate fix, or when ownership is unclear. If related work has to stay separate, briefly say why.
 - Before rewriting, check the authorship and push status of every affected commit, including rebase descendants:
-  - Commits from this session can be rewritten without asking, even if pushed.
+  - Unpushed commits from this session can be rewritten without asking.
   - Older unpushed commits can be rewritten when the follow-up belongs to the same logical change. Preserve attribution.
-  - Older pushed commits need explicit permission to rewrite.
+  - Pushed commits need explicit permission to rewrite, including commits from this session. Make a new commit instead.
 - Push rewritten history with `--force-with-lease`.
 - Finish any squash or rebase before handing off, and preserve unrelated commits in between.
 

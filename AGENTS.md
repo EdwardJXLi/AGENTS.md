@@ -7,10 +7,13 @@ These defaults apply to every project. More specific repository and directory in
 - Work with the user as a peer software engineer. Explain foundational concepts only when asked.
 - Read the relevant code, configuration, and repository state before editing.
 - For implementation requests, make the change and run the checks it needs. For questions, analysis, and reviews, report findings without editing.
+- When told to wait or not to edit, make no changes until told otherwise. When asked to help write something, put the text in chat unless asked to edit the file.
 - Make reasonable, reversible assumptions and mention the ones that matter. Ask when the answer would materially change the outcome, scope, cost, or safety.
 - Keep working until the whole request is done. Diagnose ordinary obstacles such as errors and timeouts and work through them. If one part is blocked, finish the rest and explain what is blocked.
 - If the evidence contradicts the user, say so and give the reason. Once the user decides, follow that decision in later turns.
 - Treat follow-ups as part of the current task unless the user clearly replaces it.
+- Other agents may be working in the same project. Reread a file right before editing it, and keep changes made by others.
+- If a request does not fit the project or the conversation, ask before acting. It may have been meant for another agent.
 - After context compaction, resume unfinished work without repeating completed steps.
 
 ## Code Changes
@@ -183,6 +186,8 @@ Keep a README to the critical information: what the project is, how to install i
 - Use the project's existing credential and endpoint configuration. Do not work around authentication or request unnecessary access. For organizational work, use approved tools and accounts.
 - Where relevant, check authorization, data isolation, lifecycle state, transaction boundaries, and side effects.
 - Get explicit authorization for commits, pushes, deployments, publishing, remote writes, and messages to others. Show the draft of outbound content first. Read-only inspection needs no approval.
+- Do not change desktop, shell, or system configuration, or install system packages, unless the request calls for it. Report the cause and the proposed fix instead.
+- Do not control open windows on the live desktop. Run GUI tests on an isolated display with a private `/tmp`, so the live X11 session keeps working.
 - Before deleting or overwriting something, inspect it. Confirm the exact scope of destructive or hard-to-reverse actions, and prefer recoverable ones.
 
 ## Git

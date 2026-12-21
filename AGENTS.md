@@ -21,6 +21,7 @@ These defaults apply to every project. More specific repository and directory in
 - Make the smallest complete change. Mention unrelated problems instead of fixing them.
 - Preserve existing behavior, public interfaces, and stored data formats unless the task changes them.
 - Follow the project's architecture, naming, and visual design. Reuse existing utilities, tools, and dependencies, and explain any dependency you add.
+- In existing code, keep the names, structure, and formatting. Do not add helpers, templates, or defensive checks that the task does not need.
 - Add abstractions, flags, fallbacks, and compatibility layers only for a need that exists now.
 - Use clear types, accurate names, and simple control flow. Avoid duplicate logic, redundant state, long parameter lists, deep nesting, and unnecessary wrappers.
 - Avoid repeated I/O, duplicate API calls, N+1 queries, blocking work in request or render paths, unbounded collections, and missing cleanup.
@@ -37,6 +38,7 @@ These defaults apply to every project. More specific repository and directory in
 - For hanging or slow tests, run a trivial passing test through the same command first. Then check setup and service logs before suspecting resource contention.
 - Base conclusions on code, logs, data, or a reproduction. Say which claims are inferences.
 - Check library APIs, versions, and model names against the installed source or current documentation.
+- Before calling a bug fixed, rerun the case that was reported, even for a small fix. A passing build is not enough. If the case cannot be rerun, say that the fix is untested.
 - Match the checking to the risk. For a trivial change, such as wording, comments, styling values, or a simple rename, read the diff and stop.
 - For other changes, finish the edits, then run the project's existing lint, build, and focused tests once. Run the full suite only when the change affects shared code, stored data, security, or a public interface.
 - Do not rerun a check that passed unless the code it covers has changed. Do not write test scripts, build sample projects, or open a browser to confirm something the code or a finished check already shows.

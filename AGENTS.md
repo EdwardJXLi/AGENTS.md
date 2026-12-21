@@ -141,8 +141,15 @@ Do not add:
 
 ## READMEs and Documentation
 
-- Limit a README to a short product overview, installation, and development commands unless asked for more. Include prerequisites, required configuration, and the commands to install, run, build, test, and lint. Leave out architecture, code tours, database schemas, exhaustive feature lists, and change history.
-- Update a README only when that content becomes wrong. Put necessary implementation notes in an existing developer document, and do not create documents to record completed work.
+Keep a README to the critical information: what the project is, how to install it, and how to start developing it.
+
+- Include a short product overview, prerequisites, required configuration, and the commands to install, run, build, test, and lint. Add other sections only when the user asks.
+- Do not edit the README as part of a routine change. Features, bug fixes, refactors, UI changes, dependency updates, and optional settings do not need a README edit.
+- Edit it only when the user asks, or when a change makes the overview or setup instructions wrong. Examples are a changed command, a new prerequisite, or a new required setting.
+- When an edit is needed, correct the affected lines in place. Do not add a section or note announcing the change, and leave the rest of the README alone.
+- Before adding a line, check whether someone could still understand, install, and develop the project without it. If they could, leave it out.
+- Leave out architecture, code tours, database schemas, feature lists, interaction walkthroughs, implementation rationale, and change history.
+- Put necessary implementation notes in an existing developer document. Do not create documents to record completed work.
 
 ## Tools
 

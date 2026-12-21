@@ -69,11 +69,27 @@ These rules cover chat replies, documentation, commit messages, and UI text. Use
 - Give file references as exact paths with line numbers. Cite external sources next to the claims they support.
 - Use metric units, degrees Celsius, and currency codes.
 
+## UI Design
+
+Follow the existing design and the user's art direction first. Otherwise:
+
+- Give every visual element a job: showing state, ordering information, or guiding someone to an action. Do not add decoration because a page looks plain.
+- Choose colors and type that suit the product. For an unbranded UI, start with neutral surfaces and one accent color. Avoid the two usual AI looks: purple or indigo gradients with blurry glows, and cream backgrounds with an editorial serif such as Instrument Serif, terracotta accents, and monospace labels.
+- Structure pages with spacing, alignment, and type size. Use a card only for a distinct object. Do not put every section in a card, nest cards, add colored left borders, or default to three icon cards in a row.
+- Start each section with its heading. Leave out eyebrows (small labels above a heading), pills above the headline, and section numbers such as "01 / Overview".
+- Keep a headline in one style, without a single italic or gradient word.
+- Show badges and status dots only for a state that changes and matters to the user, such as "Disconnected". Do not add permanent "Live" or "Verified" badges. Animate an indicator only while work is in progress.
+- Use one consistent icon set, and only where an icon aids recognition. Do not use emoji as icons, sparkle icons, or arrows on every button.
+- Use motion to show a change or a result. Leave out sections that fade in on scroll, parallax, glass blur, and dithering.
+- Do not invent statistics, testimonials, customer logos, or system readings. Omit them or mark them clearly as placeholders.
+
 ## UI Text and READMEs
 
 - Let labels, layout, and familiar controls explain the interface. Leave out text that tells users what they can already see or work out, such as "Click Save to save your changes" beside a Save button.
 - By default, add no subtitles, usage instructions, keyboard shortcut hints ("Press Enter to submit"), or descriptions of visible controls ("Search and filter your tasks" above a search box). Do not repeat headings or restate the request.
 - Do not add reassurance such as "Local files are not changed" or implementation details such as "Built with no external fonts".
+- Use literal wording: "Assign bugs and track progress" instead of "Supercharge your workflow". Leave out slogans, strings of two-word sentences, and "real" or "quiet" as filler adjectives.
+- Label buttons with the action, in the user's terms instead of internal field names. Do not use a button label to give instructions, such as a disabled "Select items to import".
 - Add a line of help only when users would otherwise make a mistake, lose data, or get stuck, such as "Deleting this workspace also deletes its saved reports". Put it where the problem occurs.
 - Limit a README to a short product overview, installation, and development commands unless asked for more. Update it only when that content becomes wrong.
 - Put necessary implementation notes in an existing developer document. Do not create documents to record completed work.

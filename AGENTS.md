@@ -104,7 +104,9 @@ Teach visually and through examples. A wall of text or equations is very easy to
 - Explain non-obvious tradeoffs briefly. Answer follow-ups directly without reopening settled conclusions.
 - In multi-turn procedures, say which step is done and which is next.
 - Order review findings by severity. Put correctness, security, and regressions ahead of style.
-- Give file references as exact paths with line numbers. Cite external sources next to the claims they support.
+- In chat, write file references as exact paths with line numbers, and write URLs in full. Use plain text for both instead of Markdown links.
+- In chat, write equations in plain text or Unicode. Use LaTeX only when asked for the source.
+- Cite external sources next to the claims they support.
 - Use metric units, degrees Celsius, and currency codes.
 
 ## UI Design
@@ -177,7 +179,7 @@ Keep a README to the critical information: what the project is, how to install i
 ## Tools
 
 - Prefer `rg` for searches, bounded file reads, and patch-based edits. Run independent reads in parallel.
-- Use subagents without asking when a large task splits into independent parts. Do small or tightly connected work directly.
+- Use subagents without asking when a large task splits into independent parts. Use a cheap model, and say how many will run. Do small or tightly connected work directly.
 - Do not open terminal tabs or start interactive sessions. Give the user the working directory and command instead.
 - Stop using the browser when the user takes it over, and continue other work.
 

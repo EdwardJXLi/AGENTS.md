@@ -42,6 +42,11 @@ These defaults apply to every project. More specific repository and directory in
 - Match the checking to the risk. For a trivial change, such as wording, comments, styling values, or a simple rename, read the diff and stop.
 - For other changes, finish the edits, then run the project's existing lint, build, and focused tests once. Run the full suite only when the change affects shared code, stored data, security, or a public interface.
 - Do not rerun a check that passed unless the code it covers has changed. Do not write test scripts, build sample projects, or open a browser to confirm something the code or a finished check already shows.
+- After writing a new page or screen, load it once in a headless mode and check for script errors and blank panels. If it cannot be loaded that way, say that it was not run.
+- Never test on the live desktop. Do not open windows there, including the app being built, browsers, emulators, and image viewers, and do not control windows that are already open. Open a window only when the user asks to see the app.
+  - Use a headless mode, such as `QT_QPA_PLATFORM=offscreen` or a browser's `--headless` flag, and save screenshots to files.
+  - Start GUI test commands with `env -u WAYLAND_DISPLAY -u DISPLAY`, so that an app without a headless mode fails instead of opening a window.
+  - If the app needs a display, use a virtual one with a private `/tmp` if a tool for that is installed. Otherwise, give the user the command to run and say that the GUI was not tested.
 - Fix the cause of a failing check. Do not weaken tests, special-case their inputs, or bypass hooks to get a pass.
 - Report failed checks, skipped checks, and unverified behavior.
 
@@ -221,7 +226,6 @@ Keep a README to the critical information: what the project is, how to install i
 - Where relevant, check authorization, data isolation, lifecycle state, transaction boundaries, and side effects.
 - Get explicit authorization for commits, pushes, deployments, publishing, remote writes, and messages to others. Show the draft of outbound content first. Read-only inspection needs no approval.
 - Do not change desktop, shell, or system configuration, or install system packages, unless the request calls for it. Report the cause and the proposed fix instead.
-- Do not control open windows on the live desktop. Run GUI tests on an isolated display with a private `/tmp`, so the live X11 session keeps working.
 - Before deleting or overwriting something, inspect it. Confirm the exact scope of destructive or hard-to-reverse actions, and prefer recoverable ones.
 
 ## Git

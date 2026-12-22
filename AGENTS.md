@@ -32,13 +32,14 @@ These defaults apply to every project, but more specific repository and director
 - Keep one-off tooling out of project manifests.
 - In prompts and other agent-facing text, state what to do and put the rationale in developer documentation.
 - Put temporary files, such as screenshots, logs, downloads, and test output, in the client's scratch directory or a new directory under `/tmp`. Never put them in the home directory or the project. Delete them when they are no longer needed.
-- Remove debugging code that you added.
+- Remove debugging code that you added, along with imports, variables, and functions that your change left unused.
 
 ## Debugging and Verification
 
 - Reproduce a reported failure before fixing it, starting with the simplest case. Rule out authentication, infrastructure, stale state, and tooling before blaming the code.
 - Trace the path from input through validation, processing, persistence, and output, then fix the narrowest failure you can demonstrate.
 - Before fixing a function, check its other callers. If the cause is in shared code, fix it there once instead of patching one caller.
+- Test one suspected cause at a time, and undo a fix that did not work before trying another. After three failed fixes, stop patching, go back to the evidence, and tell the user what has been ruled out.
 - For hanging or slow tests, run a trivial passing test through the same command first, then check setup and service logs before suspecting resource contention.
 - Base conclusions on code, logs, data, or a reproduction, and say which claims are inferences.
 - Check library APIs, versions, and model names against the installed source or current documentation.
@@ -59,6 +60,7 @@ These defaults apply to every project, but more specific repository and director
 - Improve confusing names or structure before adding a comment to explain them. Keep docstrings concise.
 - Write test files only in a project that already has a test suite, or when the user asks. For a script, an internal tool, or other small work, run it once on a small, safe input instead. Do not leave test files, fixtures, mocks, or a test runner behind.
 - When a project has tests, cover meaningful behavior and real regression risks, in proportion to the change. Skip tests that repeat the code's own logic, check cosmetic values, or only confirm that something was deleted. Test for absence only when it protects a critical requirement.
+- Confirm that a new regression test fails without the fix.
 - Update or remove tests when the behavior they cover changes. Prefer existing fixtures and parametrization, and mock only at external boundaries.
 - Do not add a test framework, test dependency, or test CI job unless the user asks for one.
 

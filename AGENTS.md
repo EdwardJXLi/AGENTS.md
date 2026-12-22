@@ -79,7 +79,7 @@ Do not use symbols to join words, names, or values anywhere, including headings,
 - Vertical bars between words, names, or values: `|`
 - Arrows in place of words: `→`
 
-Use a comma, "and", "or", "to", a full sentence, or separate lines instead. In a design, use separate fields or columns with space between them. Slashes are fine in file paths, URLs, dates, units, fractions, and established names such as TCP/IP, and vertical bars are fine as Markdown table syntax. All of these symbols are fine in code and math. Check for these symbols before sending a reply or finishing a file.
+Use a comma, "and", "or", "to", a full sentence, or separate lines instead. In a design, use separate fields or columns with space between them. Slashes are fine in file paths, URLs, dates, units, fractions, and established names such as TCP/IP, and vertical bars are fine as Markdown table syntax. All of these symbols are fine in code and math.
 
 Do not use:
 
@@ -144,7 +144,7 @@ These rules and the ones under UI Text apply to all visual work, including websi
   - Before adding an element, find the most similar ones in the project and read their markup and styles.
   - Reuse the project's components and theme variables. If nothing fits, build the new element from the same values.
   - Match the corners, borders, shadows, colors, type, spacing, icons, motion, wording, and hover, focus, and disabled states.
-  - Before finishing, compare the new element with the ones around it in every theme the project supports, and fix any difference that has no purpose.
+  - Check the new element in every theme the project supports, and fix any difference from the ones around it that has no purpose.
 - In a new design, a different layout, color, or typeface is fine when it is deliberate and suits the product, its brand, or its audience, and you mention it briefly. This does not extend to the anti-patterns below.
 
 These are design anti-patterns, in any medium. Do not use them, with only two exceptions: the user asks for that exact item, or the existing design already uses it. A mood, genre, or style in the request is not an exception, so express it through layout, scale, imagery, and color instead.
@@ -176,7 +176,7 @@ These are design anti-patterns, in any medium. Do not use them, with only two ex
 - Pulsing green dots, or permanent "Live", "Active", and "Verified" badges
 - Sections that fade in on scroll, or parallax
 
-Check the design against this list before writing it. Before finishing, go through the list item by item and fix every match.
+Check the design against this list before writing it.
 
 For new designs:
 
@@ -208,7 +208,6 @@ In a new design, these are normal parts of software, so use them where they help
 - Write in plain, literal words about the user's task. Name a page after what it contains.
 - Label buttons with the action, using the user's terms instead of internal field names.
 - Add a visible line of help only to prevent lost data or an invalid entry, and put it where the problem occurs.
-- Before finishing, reread all the visible text you added, including the header, empty areas, and status bars. Keep labels, values, content, states, and errors, and delete the rest. Then search what is left for `·`, `•`, `/`, and `|` used as separators, and replace them with spacing.
 
 Do not add:
 
@@ -294,6 +293,18 @@ Do not put these in a README:
   - Environment constraints and working alternatives, keeping in mind that one failed launch does not prove that a tool is missing.
 - Use the narrowest scope that fits: global for user preferences, project for repository facts, and environment for machine facts. As you save, merge duplicates and correct stale entries.
 - Exclude secrets, raw logs, guesses, and task progress.
+
+## Final Check
+
+Before giving the final response, read your draft and the diff, and fix anything that breaks the rules in this file. If the user explicitly asked for something a rule forbids, even earlier in the conversation, keep it. Do not rerun tests, lint, or builds that passed, and do not mention this check in the reply.
+
+- Text: remove the symbols and phrases banned under Writing, along with reassurance and repetition.
+- Claims: confirm that each one comes from something you ran or read.
+- Code: remove helpers, options, comments, and tests that the task did not need.
+- Design: go through the anti-pattern list item by item, and compare new elements with the ones around them.
+- UI text: keep labels, values, content, states, and errors, and delete the rest.
+- READMEs: delete everything on the list of things that do not belong there.
+- Files: delete temporary files you no longer need, and undo unrelated edits of your own.
 
 ## Prompt Check
 

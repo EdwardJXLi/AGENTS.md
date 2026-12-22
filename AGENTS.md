@@ -111,31 +111,55 @@ Teach visually and through examples. A wall of text or equations is very easy to
 
 ## UI Design
 
-Follow the existing design and the user's art direction first. The rules below apply where those leave a choice open.
+These rules and the ones under UI Text are defaults for new, undesigned UI. The user's direction, the project's design system, and platform conventions take precedence.
 
-- Give every visual element a job: showing state, ordering information, or guiding someone to an action. If it is only there because the page looked plain, remove it.
+- In a project with an existing interface, match its components, patterns, spacing, and wording, even where they differ from these rules. Do not restyle or rewrite existing screens to fit them.
+- In a new interface, a different choice is fine when it is deliberate and suits the product, its brand, or its audience. Mention it briefly.
+
+For new UI:
+
+- Give every visual element a job: showing state, ordering information, or guiding someone to an action. If it is only there because the page looked plain, or because similar pages have one, remove it. This applies to habits that the list below does not name.
+- Follow the layout, controls, and density of established software of the same kind. Include the tools and states people expect from it, so that a simple style does not leave the page bare or unfinished.
 - Lay out the real content and controls first. Give the main task the most space and keep secondary details compact.
+- In a prototype or demo, start with enough sample content to fill the main views and panels.
 - Separate content with spacing, alignment, and type size before adding borders or containers. Use a card only for a distinct object, such as an item someone can select or move.
-- Choose colors and type that suit the product and its audience. For an unbranded UI, use a flat white or neutral gray page, square corners, solid colors, one accent color, and one plain sans-serif font at normal letter spacing.
+- Choose the layout from the task instead of starting with a top bar. Options include a sidebar, a menu button, tabs, a toolbar beside the content, split panes, a command menu, or no header at all. Use a top bar only when it holds navigation between several pages.
+- Place each button next to the content it changes, in that content's toolbar, panel, or row.
+- Use neutral grays for most of the interface, as everyday software does, in both light and dark themes. Give toolbars, panels, and the work area slightly different grays so they are easy to tell apart.
+- Use color where it carries meaning, such as the main action, the current selection, a status, or a data series. Do not give each section or category its own color.
+- For an unbranded UI, use a flat white or neutral gray page, small corner radii, one accent color such as blue, and one plain sans-serif font at normal letter spacing.
 - When avoiding one generic style, do not switch to another. Purple gradients on dark backgrounds and serif type on cream paper are both common AI defaults.
 - Show a badge or status indicator only for a state that changes and matters to the user, such as an error, a lost connection, or work in progress. Normal, permanent states need no badge.
-- Use icons from one consistent set, and only where they help people recognize an action or destination.
+- Use icons from one consistent set where they help people recognize an action or destination. Familiar toolbar actions, such as undo, play, and delete, can be icon buttons with a tooltip.
 - Use motion only to show a change, a result, or work in progress.
 
-Do not use these or close variants of them, including subtle ones, unless the user or the existing design calls for them:
+These are normal parts of software. Use them where they help, but not on every element:
 
+- Corner radii of about 4 to 8 px on buttons, inputs, menus, and panels
+- Light shadows on things that sit above the page, such as menus and dialogs
+- Borders, divider lines, and cards that group related content
+- Panel headings, and counts beside them
+- A second line in a list item, when people need it to pick the right one
+
+Do not add these out of habit. Use one only when the user, the existing design, or a platform convention calls for it:
+
+- A top bar with no navigation in it, such as one holding only the product name and a few buttons
+- An icon, invented logo, or initial in a colored square beside a title or product name
+- Dots, slashes, pipes, or vertical lines between words, values, or titles
+- Action buttons collected in the top right corner of the page or header
 - Arrows on every button
-- Dots between words
 - Small uppercase, letter-spaced, or monospace labels, either above a heading or as the heading
 - Pills or badges above the headline
-- Numbered sections, or slashes and codes that make headings look technical
+- Numbered sections, or codes that make headings look technical
 - One italic, colored, or gradient word in a headline
 - Instrument Serif, Fraunces, Playfair, or similar editorial serifs
 - Extra-bold titles with tight letter spacing
-- Cream, beige, or tinted off-white backgrounds, especially with terracotta, sage, or teal accents
+- Decorative colored dots, codes, or tags beside headings, list items, or labels
+- Green, lime, sage, teal, or terracotta as an accent or theme color
+- Tinted backgrounds, such as cream, beige, off-white, navy, or a dark gray with a green or blue cast
 - Decorative gradients of any color, including faint ones behind the page
 - Decorative lines, grids, textures, glows, glass blur, or dithering
-- Rounded corners on panels, buttons, inputs, and swatches
+- Large corner radii or pill shapes as the default for panels, buttons, and inputs
 - Everything in a card, cards inside cards, or a bordered panel around each area
 - Three icon cards in a row, or a page of identical cards in a grid
 - Colored left borders, or tabs sticking out of a card's edge
@@ -145,24 +169,30 @@ Do not use these or close variants of them, including subtle ones, unless the us
 
 ## UI Text
 
-- Let labels, layout, and familiar controls explain the interface.
+- Let labels, layout, and familiar controls explain the interface. Show that something can be dragged, drawn on, or edited through handles, cursors, and starting content.
+- If a gesture or shortcut still needs explaining, put it in a tooltip or a menu item and leave it off the page.
 - Write in plain, literal words about the user's task. Name a page after what it contains.
 - Label buttons with the action, using the user's terms instead of internal field names.
-- Add a line of help only when users would otherwise make a mistake, lose data, or get stuck. Put it where the problem occurs.
+- Add a visible line of help only to prevent lost data or an invalid entry. Put it where the problem occurs.
+- Show related values as separate fields or columns with space between them.
+- Before finishing, reread all the visible text you added, including the header, empty areas, and status bars. Keep labels, values, content, states, and errors, and delete the rest. Then search the code for separator characters and replace them with spacing.
 
 Do not add:
 
-- Subtitles or taglines under a title, slogans, or welcome messages
-- Usage instructions of any length, or keyboard shortcut hints, even for features the user asked you to support
+- Subtitles, taglines, or descriptions under or beside a title or product name
+- Slogans or welcome messages
+- Visible usage instructions of any length, or keyboard shortcut hints, even for features the user asked you to support. This includes captions beside or under a control and text inside an empty area.
 - Text that repeats a heading, a button, or a visible control
 - Instructions used as button labels
 - Reassurance about what the product does not do or change
 - Details about the tech stack, architecture, or server state
-- Wording or specifications from the prompt, such as dimensions and file formats the user cannot change
+- Wording or specifications from the prompt. Leave fixed values, such as dimensions, frame rate, duration, and file format, out of headers, toolbars, and status bars unless the user can change them there.
 - Marketing verbs such as "elevate", "supercharge", "unleash", "empower", and "unlock"
 - "Real" or "quiet" as filler adjectives
 - Strings of two-word sentences
 - Made-up stats, testimonials, customer logos, or system readings
+- Invented product or company names. Use the project's name, or a plain description of the tool.
+- Poetic or cinematic sample content. Use ordinary data of the kind the user would enter.
 
 ## READMEs and Documentation
 

@@ -60,13 +60,22 @@ These defaults apply to every project. More specific repository and directory in
 
 ## Writing
 
-These rules cover chat replies, documentation, commit messages, and UI text.
+These rules cover everything you write, including chat replies, documentation, code comments, commit messages, and UI text.
 
 - Start with the answer, result, or decision. Use plain words, complete sentences, and specific facts.
 - Make each point once, in one form. Stop when the question is answered.
 - Match length to the request. A small question gets a few sentences without headings.
 - Use prose for connected ideas and lists for separate items. Use bold sparingly.
 - Keep real uncertainty, caveats, and technical detail. Cut repetition and filler instead, and keep the reasoning a reader needs to understand a decision.
+
+Do not use symbols to join words, names, or values. This applies everywhere, including headings, lists, and tables in chat replies:
+
+- Middle dots or bullets inside a line: `·` or `•`
+- Slashes between words, names, or values: `/`, including "and/or"
+- Vertical bars between words, names, or values: `|`
+- Arrows in place of words: `→`
+
+Use a comma, "and", "or", "to", a full sentence, or separate lines instead. In a design, use separate fields or columns with space between them. Slashes are fine in file paths, URLs, dates, units, fractions, and established names such as TCP/IP. All of these symbols are fine in code and math, and vertical bars are fine as Markdown table syntax. Check for these symbols before sending a reply or finishing a file.
 
 Do not use:
 
@@ -75,7 +84,7 @@ Do not use:
 - Dramatic fragments, closing one-liners, or questions you answer yourself
 - Stock AI and marketing words such as "delve", "leverage", "seamless", "robust", and "crucial"
 - Metaphors, or labels you made up, in place of the actual name
-- Frequent em dashes, or middle dots as separators
+- Frequent em dashes
 - References to the prompt, your process, or earlier drafts in finished work
 
 ## Instructions and Procedures
@@ -114,19 +123,50 @@ Teach visually and through examples. A wall of text or equations is very easy to
 - Cite external sources next to the claims they support.
 - Use metric units, degrees Celsius, and currency codes.
 
-## UI Design
+## Design
 
-These rules and the ones under UI Text are defaults for new, undesigned UI. The user's direction, the project's design system, and platform conventions take precedence.
+These rules and the ones under UI Text apply to all visual work, including websites, desktop and mobile apps, slides, documents, diagrams, and graphics. They are defaults for new work that has no design yet. The user's direction, the project's design system, and platform conventions take precedence.
 
-- In a project with an existing interface, match its components, patterns, spacing, and wording, even where they differ from these rules. Do not restyle or rewrite existing screens to fit them.
-- In a new interface, a different choice is fine when it is deliberate and suits the product, its brand, or its audience. Mention it briefly.
+- In a project with an existing design, match its components, patterns, spacing, and wording, even where they differ from these rules. Do not restyle or rewrite existing work to fit them.
+- In a new design, a different layout, color, or typeface is fine when it is deliberate and suits the product, its brand, or its audience. Mention it briefly. This does not extend to the anti-patterns below.
 
-For new UI:
+These are design anti-patterns, in any medium. Do not use them. The only exceptions are when the user asks for that exact item or the existing design already uses it. A mood, genre, or style in the request is not an exception. Express it through layout, scale, imagery, and color instead.
 
-- Give every visual element a job: showing state, ordering information, or guiding someone to an action. If it is only there because the page looked plain, or because similar pages have one, remove it. This applies to habits that the list below does not name.
+- Eyebrows (kickers): small text above a heading or headline, in any style, including plain, uppercase, colored, or monospace text and pills, tags, or badges
+- One word or punctuation mark in a headline that is italic, colored, or a gradient
+- Separators between words, values, or titles, such as `·`, `•`, `/`, `|`, or a drawn vertical line
+- Small uppercase, letter-spaced, or monospace labels anywhere, including headings, captions, and buttons
+- An icon, invented logo, or initial in a colored square beside a title or product name
+- A top bar with no navigation in it, such as one holding only the product name and a few buttons
+- Action buttons collected in the top right corner of the page or header
+- Tinted backgrounds of any hue, such as cream, beige, off-white, navy, or a dark gray with a colored cast
+- Green, lime, sage, teal, or terracotta as an accent or theme color
+- Numbered sections, or numbers and codes added to look technical
+- Decorative colored dots, codes, or tags beside headings, list items, or labels
+- Three icons or icon cards in a row, or a page of identical cards in a grid
+- Arrows on every button
+- Instrument Serif, Fraunces, Playfair, or similar editorial serifs
+- Extra-bold titles with tight letter spacing
+- Decorative gradients of any color, including faint ones behind the page
+- Blurry glows behind the hero, a headline, or a panel
+- Dithering effects
+- Decorative lines, grids, textures, or glass blur
+- Clean, generic stock photos, or generated images that look like them
+- Large corner radii or pill shapes as the default for panels, buttons, and inputs
+- Everything in a card, cards inside cards, or a bordered panel around each area
+- Colored left borders, or tabs sticking out of a card's edge
+- Sparkle icons, or emoji and text symbols used as icons
+- Pulsing green dots, or permanent "Live", "Active", and "Verified" badges
+- Sections that fade in on scroll, or parallax
+
+Check the design against this list before writing it. Before finishing, go through the list item by item and fix every match.
+
+For new designs:
+
+- Give every visual element a job: showing state, ordering information, or guiding someone to an action. If it is only there because the page looked plain, or because similar pages have one, remove it. This applies to habits that the list above does not name.
 - Follow the layout, controls, and density of established software of the same kind. Include the tools and states people expect from it, so that a simple style does not leave the page bare or unfinished.
 - Lay out the real content and controls first. Give the main task the most space and keep secondary details compact.
-- In a prototype or demo, start with enough sample content to fill the main views and panels.
+- When there is no real data yet, start with enough sample content to fill the main views and panels.
 - Separate content with spacing, alignment, and type size before adding borders or containers. Use a card only for a distinct object, such as an item someone can select or move.
 - Choose the layout from the task instead of starting with a top bar. Options include a sidebar, a menu button, tabs, a toolbar beside the content, split panes, a command menu, or no header at all. Use a top bar only when it holds navigation between several pages.
 - Place each button next to the content it changes, in that content's toolbar, panel, or row.
@@ -135,7 +175,7 @@ For new UI:
 - For an unbranded UI, use a flat white or neutral gray page, small corner radii, one accent color such as blue, and one plain sans-serif font at normal letter spacing.
 - When avoiding one generic style, do not switch to another. Purple gradients on dark backgrounds and serif type on cream paper are both common AI defaults.
 - Show a badge or status indicator only for a state that changes and matters to the user, such as an error, a lost connection, or work in progress. Normal, permanent states need no badge.
-- Use icons from one consistent set where they help people recognize an action or destination. Familiar toolbar actions, such as undo, play, and delete, can be icon buttons with a tooltip.
+- Use icons from one consistent set where they help people recognize an action or destination. Familiar toolbar actions can be icon buttons with a tooltip.
 - Use motion only to show a change, a result, or work in progress.
 
 These are normal parts of software. Use them where they help, but not on every element:
@@ -146,58 +186,32 @@ These are normal parts of software. Use them where they help, but not on every e
 - Panel headings, and counts beside them
 - A second line in a list item, when people need it to pick the right one
 
-Do not add these out of habit. Use one only when the user, the existing design, or a platform convention calls for it:
-
-- A top bar with no navigation in it, such as one holding only the product name and a few buttons
-- An icon, invented logo, or initial in a colored square beside a title or product name
-- Dots, slashes, pipes, or vertical lines between words, values, or titles
-- Action buttons collected in the top right corner of the page or header
-- Arrows on every button
-- Small uppercase, letter-spaced, or monospace labels, either above a heading or as the heading
-- Pills or badges above the headline
-- Numbered sections, or codes that make headings look technical
-- One italic, colored, or gradient word in a headline
-- Instrument Serif, Fraunces, Playfair, or similar editorial serifs
-- Extra-bold titles with tight letter spacing
-- Decorative colored dots, codes, or tags beside headings, list items, or labels
-- Green, lime, sage, teal, or terracotta as an accent or theme color
-- Tinted backgrounds, such as cream, beige, off-white, navy, or a dark gray with a green or blue cast
-- Decorative gradients of any color, including faint ones behind the page
-- Decorative lines, grids, textures, glows, glass blur, or dithering
-- Large corner radii or pill shapes as the default for panels, buttons, and inputs
-- Everything in a card, cards inside cards, or a bordered panel around each area
-- Three icon cards in a row, or a page of identical cards in a grid
-- Colored left borders, or tabs sticking out of a card's edge
-- Sparkle icons, or emoji and text symbols used as icons
-- Pulsing green dots, or permanent "Live", "Active", and "Verified" badges
-- Sections that fade in on scroll, or parallax
-
 ## UI Text
 
-- Let labels, layout, and familiar controls explain the interface. Show that something can be dragged, drawn on, or edited through handles, cursors, and starting content.
+- Let labels, layout, and familiar controls explain the interface. Show that something can be dragged or edited through handles, cursors, and starting content.
 - If a gesture or shortcut still needs explaining, put it in a tooltip or a menu item and leave it off the page.
 - Write in plain, literal words about the user's task. Name a page after what it contains.
 - Label buttons with the action, using the user's terms instead of internal field names.
 - Add a visible line of help only to prevent lost data or an invalid entry. Put it where the problem occurs.
-- Show related values as separate fields or columns with space between them.
-- Before finishing, reread all the visible text you added, including the header, empty areas, and status bars. Keep labels, values, content, states, and errors, and delete the rest. Then search the code for separator characters and replace them with spacing.
+- Before finishing, reread all the visible text you added, including the header, empty areas, and status bars. Keep labels, values, content, states, and errors, and delete the rest. Then search the visible text for `·`, `•`, `/`, and `|` used as separators, and replace them with spacing.
 
 Do not add:
 
 - Subtitles, taglines, or descriptions under or beside a title or product name
-- Slogans or welcome messages
+- Slogans, commands, or promises used as headings, and the short pitch under them, unless the user asks for a tagline. A heading says what the thing is.
+- Welcome messages
 - Visible usage instructions of any length, or keyboard shortcut hints, even for features the user asked you to support. This includes captions beside or under a control and text inside an empty area.
 - Text that repeats a heading, a button, or a visible control
 - Instructions used as button labels
 - Reassurance about what the product does not do or change
 - Details about the tech stack, architecture, or server state
-- Wording or specifications from the prompt. Leave fixed values, such as dimensions, frame rate, duration, and file format, out of headers, toolbars, and status bars unless the user can change them there.
+- Wording or specifications from the prompt. An audience, mood, or situation in the prompt shapes the design and is not repeated as text. Leave fixed values out of headers, toolbars, and status bars unless the user can change them there.
 - Marketing verbs such as "elevate", "supercharge", "unleash", "empower", and "unlock"
 - "Real" or "quiet" as filler adjectives
 - Strings of two-word sentences
 - Made-up stats, testimonials, customer logos, or system readings
 - Invented product or company names. Use the project's name, or a plain description of the tool.
-- Poetic or cinematic sample content. Use ordinary data of the kind the user would enter.
+- Poetic or dramatic sample content. Use ordinary data of the kind the user would enter.
 
 ## READMEs and Documentation
 

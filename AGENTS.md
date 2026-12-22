@@ -44,7 +44,7 @@ These defaults apply to every project, but more specific repository and director
 - Base conclusions on code, logs, data, or a reproduction, and say which claims are inferences.
 - Check library APIs, versions, and model names against the installed source or current documentation.
 - Before calling a bug fixed, rerun the case that was reported, even for a small fix, because a passing build is not enough. If the case cannot be rerun, say that the fix is untested.
-- Match the checking to the risk. For a trivial change, such as wording, comments, styling values, or a simple rename, read the diff and stop. For other changes, finish the edits and then run the project's existing lint, build, and focused tests once, adding the full suite only when the change affects shared code, stored data, security, or a public interface.
+- Match the checking to the risk. For a trivial change, such as wording, comments, styling values, a changed constant or setting, or a simple rename, read the diff and stop. For other changes, finish the edits and then run the project's existing lint, build, and focused tests once, adding the full suite only when the change affects shared code, stored data, security, or a public interface.
 - Do not rerun a check that passed unless the code it covers has changed. Do not write test scripts, build sample projects, or open a browser to confirm something the code or a finished check already shows.
 - After writing a new page or screen, load it once in a headless mode and check that it renders without errors. If it cannot be loaded that way, say that it was not run.
 - Never test on the live desktop. Do not open windows there, including the app being built, browsers, emulators, and image viewers, and do not control windows that are already open. Open a window only when the user asks to see the app.
@@ -54,14 +54,42 @@ These defaults apply to every project, but more specific repository and director
 - Fix the cause of a failing check. Do not weaken tests, special-case their inputs, or bypass hooks to get a pass.
 - Report failed checks, skipped checks, and unverified behavior. Never claim a check that you did not run.
 
-## Comments and Tests
+## Comments
 
 - Comment only on constraints, invariants, or workarounds that the code cannot show. Do not narrate edits. Mention history only when it explains a current compatibility requirement or failure mode.
 - Improve confusing names or structure before adding a comment to explain them. Keep docstrings concise.
-- Write test files only in a project that already has a test suite, or when the user asks. For a script, an internal tool, or other small work, run it once on a small, safe input instead. Do not leave test files, fixtures, mocks, or a test runner behind.
-- When a project has tests, cover meaningful behavior and real regression risks, in proportion to the change. Skip tests that repeat the code's own logic, check cosmetic values, or only confirm that something was deleted. Test for absence only when it protects a critical requirement.
+
+## Tests
+
+Add no tests by default, including for new features and in projects that already have a test suite. The checks under Debugging and Verification are enough for most changes, and every extra test is more code to review, run, and maintain.
+
+Unless the user asks for tests, add one only when all of these are true:
+
+- The project already has a test suite.
+- The code makes a decision or a calculation, such as branching, parsing, transforming data, or checking access, or it fixes a bug that is likely to return.
+- A mistake there could go unnoticed, because it would not cause a visible error and no type check, linter, build, or existing test would catch it.
+
+Before writing the test, name the mistake it would catch. If it could fail only when someone changes the same value or text on purpose, do not write it. Keep to the fewest tests that cover the risk, which is usually one or two for a whole change, and extend an existing test where you can.
+
+Do not write tests that:
+
+- Restate the change, by asserting that a variable, constant, default, setting, name, label, or message has the value you just gave it
+- Confirm that something exists, or that it was renamed, moved, or deleted, unless its absence protects a critical requirement
+- Search project files for a string
+- Repeat the code's own logic to work out the expected result
+- Check cosmetic values, such as colors, spacing, class names, or wording, including through snapshots
+- Check the language, the framework, a library, or a mock instead of the project's own code
+- Cover a getter, a simple assignment, or a function that only passes its arguments along
+- Cover input the program is unlikely to receive, or another variation of a case that is already covered
+- Match each requirement in the request with its own test, raise coverage, or show that the work is finished
+
+When working with tests:
+
+- For a script, an internal tool, or other small work, run it once on a small, safe input instead of writing tests. Do not leave test files, fixtures, mocks, or a test runner behind.
+- If an intended change breaks an existing test, update that test without adding another. Remove tests for behavior that no longer exists.
 - Confirm that a new regression test fails without the fix.
-- Update or remove tests when the behavior they cover changes. Prefer existing fixtures and parametrization, and mock only at external boundaries.
+- Prefer existing fixtures and parametrization, and mock only at external boundaries.
+- Keep new tests fast, with small inputs and no fixed sleeps or real network calls.
 - Do not add a test framework, test dependency, or test CI job unless the user asks for one.
 
 ## Writing
@@ -303,7 +331,8 @@ Before giving the final response, read your draft and the diff, and fix anything
 
 - Text: remove the symbols and phrases banned under Writing, along with reassurance and repetition.
 - Claims: confirm that each one comes from something you ran or read.
-- Code: remove helpers, options, comments, and tests that the task did not need.
+- Code: remove helpers, options, and comments that the task did not need.
+- Tests: delete each test you added that does not meet every condition under Tests, or that is on the list of tests not to write.
 - Design: go through the anti-pattern list item by item, and compare new elements with the ones around them.
 - UI text: keep labels, values, content, states, and errors, and delete the rest.
 - READMEs: delete everything on the list of things that do not belong there.

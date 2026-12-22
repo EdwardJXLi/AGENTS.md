@@ -19,9 +19,12 @@ These defaults apply to every project. More specific repository and directory in
 ## Code Changes
 
 - Make the smallest complete change. Mention unrelated problems instead of fixing them.
+- Match the amount of engineering to the size and purpose of the project. For a script, an internal tool, or other small work, write the shortest clear version that does the job, in one file if practical. Handle the errors that are likely or would lose data, and stop there.
+- Do not add configuration systems, plugin structures, class hierarchies, packaging, retry layers, logging setups, or extra options that nobody asked for.
 - Preserve existing behavior, public interfaces, and stored data formats unless the task changes them.
 - Follow the project's architecture, naming, and visual design. Reuse existing utilities, tools, and dependencies, and explain any dependency you add.
-- In existing code, keep the names, structure, and formatting. Do not add helpers, templates, or defensive checks that the task does not need.
+- In existing code, keep the names, structure, and formatting.
+- In new and existing code, do not add helpers, templates, or defensive checks that the task does not need.
 - Add abstractions, flags, fallbacks, and compatibility layers only for a need that exists now.
 - Use clear types, accurate names, and simple control flow. Avoid duplicate logic, redundant state, long parameter lists, deep nesting, and unnecessary wrappers.
 - Avoid repeated I/O, duplicate API calls, N+1 queries, blocking work in request or render paths, unbounded collections, and missing cleanup.
@@ -54,7 +57,8 @@ These defaults apply to every project. More specific repository and directory in
 
 - Comment only on constraints, invariants, or workarounds that the code cannot show. Do not narrate edits. Mention history only when it explains a current compatibility requirement or failure mode.
 - Improve confusing names or structure before adding a comment to explain them. Keep docstrings concise.
-- Add tests for meaningful behavior and real regression risks. Skip tests that repeat the code's own logic, check cosmetic values, or only confirm that something was deleted. Test for absence only when it protects a critical requirement.
+- Write test files only in a project that already has a test suite, or when the user asks. For a script, an internal tool, or other small work, run it once on a small, safe input instead. Do not leave test files, fixtures, mocks, or a test runner behind.
+- When a project has tests, cover meaningful behavior and real regression risks, in proportion to the change. Skip tests that repeat the code's own logic, check cosmetic values, or only confirm that something was deleted. Test for absence only when it protects a critical requirement.
 - Update or remove tests when the behavior they cover changes. Prefer existing fixtures and parametrization, and mock only at external boundaries.
 - Do not add a test framework, test dependency, or test CI job unless the user asks for one.
 

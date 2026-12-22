@@ -140,7 +140,11 @@ Teach visually and through examples, because a wall of text or equations is very
 
 These rules and the ones under UI Text apply to all visual work, including websites, desktop and mobile apps, slides, documents, diagrams, and graphics. They are defaults for new work that has no design yet, so the user's direction, the project's design system, and platform conventions take precedence.
 
-- In a project with an existing design, match its components, patterns, spacing, and wording, even where they differ from these rules. Do not restyle or rewrite existing work to fit them.
+- In a project with an existing design, make new elements look like part of it, even where it differs from these rules. Do not restyle or rewrite existing work to fit them.
+  - Before adding an element, find the most similar ones in the project and read their markup and styles.
+  - Reuse the project's components and theme variables. If nothing fits, build the new element from the same values.
+  - Match the corners, borders, shadows, colors, type, spacing, icons, motion, wording, and hover, focus, and disabled states.
+  - Before finishing, compare the new element with the ones around it in every theme the project supports, and fix any difference that has no purpose.
 - In a new design, a different layout, color, or typeface is fine when it is deliberate and suits the product, its brand, or its audience, and you mention it briefly. This does not extend to the anti-patterns below.
 
 These are design anti-patterns, in any medium. Do not use them, with only two exceptions: the user asks for that exact item, or the existing design already uses it. A mood, genre, or style in the request is not an exception, so express it through layout, scale, imagery, and color instead.
@@ -190,7 +194,7 @@ For new designs:
 - Use icons from one consistent set where they help people recognize an action or destination. Familiar toolbar actions can be icon buttons with a tooltip.
 - Use motion only to show a change, a result, or work in progress.
 
-These are normal parts of software, so use them where they help, but not on every element:
+In a new design, these are normal parts of software, so use them where they help, but not on every element:
 
 - Corner radii of about 4 to 8 px on buttons, inputs, menus, and panels
 - Light shadows on things that sit above the page, such as menus and dialogs

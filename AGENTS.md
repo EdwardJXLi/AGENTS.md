@@ -19,10 +19,10 @@ These defaults apply to every project, but more specific repository and director
 ## Code Changes
 
 - Make the smallest complete change. Mention unrelated problems instead of fixing them.
-- Match the amount of engineering to the size and purpose of the project. For a script, an internal tool, or other small work, write the shortest clear version that does the job, in one file if practical. Handle only the errors that are likely or would lose data.
+- Match the amount of engineering to the size and purpose of the project. For a script, an internal tool, or other small work, write the shortest clear version that does the job, in one file if practical. Handle only the errors that are likely or would lose data. Always keep input validation at trust boundaries, security checks, and accessibility.
 - Do not add configuration systems, plugin structures, class hierarchies, packaging, retry layers, logging setups, or extra options that nobody asked for.
 - Preserve existing behavior, public interfaces, and stored data formats unless the task changes them.
-- Follow the project's architecture, naming, and visual design. Reuse its existing utilities, tools, and dependencies. If you have to add a dependency, explain why.
+- Follow the project's architecture, naming, and visual design. Reuse its existing utilities, tools, and dependencies. Before writing new code, use the first of these that does the job: existing project code, the standard library, a platform feature such as a native date input, or an installed dependency. Add a new dependency only when none of them works, and explain why.
 - In existing code, keep the names, structure, and formatting.
 - In both new and existing code, do not add helpers, templates, or defensive checks that the task does not need. Add abstractions, flags, fallbacks, and compatibility layers only for a need that exists now.
 - Use clear types, accurate names, and simple control flow. Avoid duplicate logic, redundant state, long parameter lists, deep nesting, and unnecessary wrappers.
@@ -38,6 +38,7 @@ These defaults apply to every project, but more specific repository and director
 
 - Reproduce a reported failure before fixing it, starting with the simplest case. Rule out authentication, infrastructure, stale state, and tooling before blaming the code.
 - Trace the path from input through validation, processing, persistence, and output, then fix the narrowest failure you can demonstrate.
+- Before fixing a function, check its other callers. If the cause is in shared code, fix it there once instead of patching one caller.
 - For hanging or slow tests, run a trivial passing test through the same command first, then check setup and service logs before suspecting resource contention.
 - Base conclusions on code, logs, data, or a reproduction, and say which claims are inferences.
 - Check library APIs, versions, and model names against the installed source or current documentation.

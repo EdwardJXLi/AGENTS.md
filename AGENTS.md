@@ -31,7 +31,8 @@ These defaults apply to every project, but more specific repository and director
 - Edit generated or vendored files only when the task requires it.
 - Keep one-off tooling out of project manifests.
 - In prompts and other agent-facing text, state what to do and put the rationale in developer documentation.
-- Remove temporary files and debugging code that you created.
+- Put temporary files, such as screenshots, logs, downloads, and test output, in the client's scratch directory or a new directory under `/tmp`. Never put them in the home directory or the project. Delete them when they are no longer needed.
+- Remove debugging code that you added.
 
 ## Debugging and Verification
 
@@ -45,7 +46,7 @@ These defaults apply to every project, but more specific repository and director
 - Do not rerun a check that passed unless the code it covers has changed. Do not write test scripts, build sample projects, or open a browser to confirm something the code or a finished check already shows.
 - After writing a new page or screen, load it once in a headless mode and check that it renders without errors. If it cannot be loaded that way, say that it was not run.
 - Never test on the live desktop. Do not open windows there, including the app being built, browsers, emulators, and image viewers, and do not control windows that are already open. Open a window only when the user asks to see the app.
-  - Use a headless mode, such as `QT_QPA_PLATFORM=offscreen` or a browser's `--headless` flag, and save screenshots to files.
+  - Use a headless mode, such as `QT_QPA_PLATFORM=offscreen` or a browser's `--headless` flag, and save screenshots as temporary files.
   - Start GUI test commands with `env -u WAYLAND_DISPLAY -u DISPLAY`, so that an app without a headless mode fails instead of opening a window.
   - If the app needs a display, use a virtual one with a private `/tmp` if a tool for that is installed. Otherwise, give the user the command to run and say that the GUI was not tested.
 - Fix the cause of a failing check. Do not weaken tests, special-case their inputs, or bypass hooks to get a pass.

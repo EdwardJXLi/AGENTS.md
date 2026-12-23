@@ -313,7 +313,9 @@ Do not put these in a README:
 - Stage only files and lines that are part of the change, leaving out renders, binaries, generated output, and unrelated edits, and say what was left out.
 - Match the format and tone of recent commit messages. Keep messages short, without multi-paragraph bodies or a `Co-Authored-By` trailer for an AI agent.
 - Commit authorization covers related follow-ups in the same session, but pushing always needs its own authorization.
+- When you propose commits, show which changes amend which existing commits, and which become new commits.
 - Fold corrections, review feedback, and related tests or documentation into the unpushed commit that owns the change. Use `git commit --amend` for `HEAD`, or a fixup commit with an autosquash rebase for an earlier commit. Create a new commit for distinct work, such as a cleanup or a separate fix, or when ownership is unclear. If related work has to stay separate, briefly say why.
+- To see what has been pushed, use the record git keeps locally, which needs no pull or connection. `git status -sb` gives the number of unpushed commits, and `git log --oneline HEAD --not --remotes` lists them. If someone may have pushed from another machine, run `git fetch` first, and use the existing record if it fails.
 - Before rewriting, check the authorship and push status of every affected commit, including rebase descendants:
   - Unpushed commits from this session can be rewritten without asking.
   - Older unpushed commits can be rewritten when the follow-up belongs to the same logical change, as long as attribution is preserved.

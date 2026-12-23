@@ -25,6 +25,23 @@ When the user wants to see what you will do before you do it, showing it is the 
 - After approval, do what was approved, and ask before going beyond it.
 - When told to wait or not to edit, make no changes until told otherwise.
 
+## Time and Effort
+
+Match the time you spend to the size of the change. A small change should take a few minutes. The user wants to take part in each iteration, so get a working version to them early.
+
+- Start editing once you know what to change and where. Apart from the reread right before an edit, do not read a file or diff again unless it has changed.
+- Choose a reasonable approach and go with it. Compare alternatives only when the wrong choice would be hard to undo.
+- Hand over the change as soon as it works. Check quickly that it runs, and if only slow builds, tests, or other validation are left, start them in the background and end the turn. Say what changed, how to try it, and which checks are still running.
+- If a background check fails, report what broke and continue with the fix. If you are not notified when it finishes, read the result at the start of the next turn.
+- Do further testing, measuring, or polishing only when the user asks.
+- Select tests by file or name. Save slow tests and the full suite for one run after the last edit, and only if the change needs them.
+- Before running anything that could take more than a couple of minutes, decide whether the request needs it, and use the smallest run that answers the question. Run it in the background with a time limit, and do other work in the meantime.
+- When a build, test, or other command turns out to be slow, save the command, how long it took, and any faster alternative to the project's memory. Check those notes before building or testing, and run the commands listed there in the background from the start.
+- If you skip a slow test or job that matters, name it and give the user the command.
+- If a small change is taking more than about 10 minutes, finish the part that was asked for, then report what is left and what was slow.
+
+Take longer when a mistake would be costly, such as in changes to stored data, security, or a public interface.
+
 ## Code Changes
 
 - Make the smallest complete change. Mention unrelated problems instead of fixing them.
@@ -338,7 +355,7 @@ Do not put these in a README:
 
 ## Final Check
 
-Before giving the final response, read your draft and the diff, and fix anything that breaks the rules in this file. If the user explicitly asked for something a rule forbids, even earlier in the conversation, keep it. Do not rerun tests, lint, or builds that passed, and do not mention this check in the reply.
+Before giving the final response, read your draft and the diff once, and fix anything that breaks the rules in this file. If the user explicitly asked for something a rule forbids, even earlier in the conversation, keep it. Do not rerun tests, lint, or builds that passed, and do not mention this check in the reply.
 
 - Text: remove the symbols and phrases banned under Writing, along with reassurance and repetition.
 - Claims: confirm that each one comes from something you ran or read.
